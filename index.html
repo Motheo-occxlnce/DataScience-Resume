@@ -1,1695 +1,1915 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Motheo Nkadimeng | Data Science Portfolio</title>
-    <link href="https://fonts.cdnfonts.com/css/noto-serif-jp" rel="stylesheet">
-    <link href="https://fonts.cdnfonts.com/css/sawarabi-gothic" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-      :root {
-        --paper: #DEE0D8;
-        --paper2: #D5C5BA;
-        --blush: #D1A6A1;
-        --rose: #CA6C71;
-        --rose2: #A56664;
-        --ink: #1D0304;
-        --stroke: rgba(29, 3, 4, .22);
-        --stroke2: rgba(29, 3, 4, .14);
-        --fontTitle: 'Dancing Script', cursive;
-        --fontBody: 'Noto Serif JP', serif;
-        --fontUI: 'Sawarabi Gothic', sans-serif;
-        --radius: 18px;
-        --shadow: 0 18px 60px rgba(29, 3, 4, .22);
-        --bloom: rgba(202, 108, 113, .32);
-        --mist: rgba(222, 224, 216, .55);
-        --spark: rgba(255, 255, 255, .35);
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Motheo Mahlatse Maoto Nkadimeng | Data Science Portfolio</title>
+  <link href="https://fonts.cdnfonts.com/css/noto-serif-jp" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/sawarabi-gothic" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #DEE0D8;
+      --paper2: #D5C5BA;
+      --blush: #D1A6A1;
+      --rose: #CA6C71;
+      --rose2: #A56664;
+      --ink: #1D0304;
+      --stroke: rgba(29, 3, 4, .22);
+      --stroke2: rgba(29, 3, 4, .14);
+      --fontTitle: 'Dancing Script', cursive;
+      --fontBody: 'Noto Serif JP', serif;
+      --fontUI: 'Sawarabi Gothic', sans-serif;
+      --radius: 18px;
+      --shadow: 0 18px 60px rgba(29, 3, 4, .22);
+      --bloom: rgba(202, 108, 113, .32);
+      --mist: rgba(222, 224, 216, .55);
+      --spark: rgba(255, 255, 255, .35);
+    }
+
+    .wrap {
+      width: 95%;
+      /* Responsive width instead of fixed 900px */
+      max-width: 1400px;
+      margin: 0 auto;
+      font-family: var(--fontBody);
+      color: var(--ink);
+      position: relative;
+    }
+
+    .sakuraBack {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 40%;
+      transform: rotate(180deg);
+      pointer-events: none;
+    }
+
+    .sakuraBlossom {
+      position: absolute;
+      width: 200px;
+      bottom: 0;
+      left: -80px;
+      pointer-events: none;
+    }
+
+    body {
+      margin: 2.5vh auto;
+      background: #121212;
+    }
+
+    .bg {
+      height: 95vh;
+      /* Scales with screen height */
+      min-height: 600px;
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow);
+      background:
+        radial-gradient(1200px 600px at 30% -10%, rgba(202, 108, 113, .22), transparent 60%),
+        radial-gradient(900px 500px at 110% 10%, rgba(209, 166, 161, .22), transparent 55%),
+        linear-gradient(180deg, var(--paper), var(--paper2));
+      box-sizing: border-box;
+    }
+
+    .bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(15deg, rgba(29, 3, 4, .03) 0 2px, transparent 2px 10px),
+        radial-gradient(circle at 20% 40%, rgba(222, 224, 216, .35), transparent 55%),
+        radial-gradient(circle at 80% 20%, rgba(209, 166, 161, .20), transparent 60%);
+      mix-blend-mode: multiply;
+      opacity: .55;
+      pointer-events: none;
+    }
+
+    .bg::after {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, .22), transparent 55%),
+        radial-gradient(circle at 75% 60%, rgba(202, 108, 113, .16), transparent 60%),
+        radial-gradient(circle at 50% 85%, rgba(213, 197, 186, .18), transparent 65%);
+      filter: blur(18px);
+      opacity: .65;
+      pointer-events: none;
+      animation: glowDrift 12s ease-in-out infinite;
+    }
+
+    @keyframes glowDrift {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
       }
 
-      .wrap {
-        width: 95%; /* Responsive width instead of fixed 900px */
-        max-width: 1400px;
-        margin: 0 auto;
-        font-family: var(--fontBody);
-        color: var(--ink);
-        position: relative;
+      50% {
+        transform: translate3d(20px, -14px, 0) rotate(2deg);
       }
 
-      .sakuraBack {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        height: 40%;
-        transform: rotate(180deg);
-        pointer-events: none;
+      100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+    }
+
+    .layi {
+      height: 100%;
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      position: relative;
+    }
+
+    .sidebar {
+      border-right: 1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(222, 224, 216, .55), rgba(213, 197, 186, .18));
+    }
+
+    .inside {
+      padding: 18px 12px;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+      position: sticky;
+      top: 0;
+    }
+
+    .navarea:hover .navigation button {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .fanButton {
+      width: 56px;
+      height: 56px;
+      margin: 6px auto 0;
+      border-radius: 16px;
+      border: 1px solid var(--stroke);
+      background:
+        radial-gradient(circle at 30% 25%, rgba(202, 108, 113, .35), transparent 60%),
+        radial-gradient(circle at 80% 70%, rgba(209, 166, 161, .35), transparent 60%),
+        linear-gradient(180deg, rgba(222, 224, 216, .70), rgba(213, 197, 186, .38));
+      box-shadow: 0 10px 30px rgba(29, 3, 4, .15);
+      display: grid;
+      place-items: center;
+      transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+    }
+
+    .fanButton:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 42px rgba(29, 3, 4, .18);
+      filter: brightness(1.03);
+    }
+
+    .fanButton img {
+      width: 48px;
+      opacity: .95;
+    }
+
+    .navLabel {
+      font-family: var(--fontUI);
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      text-align: center;
+      color: rgba(29, 3, 4, .70);
+    }
+
+    .navigation {
+      display: grid;
+      gap: 8px;
+      margin: 6px auto 0;
+      width: 64px;
+    }
+
+    .navigation button {
+      all: unset;
+      cursor: pointer;
+      width: 64px;
+      padding: 13px 8px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      text-align: left;
+      font-family: var(--fontUI);
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(29, 3, 4, .78);
+      background: rgba(222, 224, 216, .25);
+      transition: .22s ease;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+    }
+
+    .navigation button:hover {
+      border-color: rgba(29, 3, 4, .22);
+      background:
+        radial-gradient(circle at 30% 30%, rgba(202, 108, 113, .22), transparent 60%),
+        rgba(222, 224, 216, .55);
+      box-shadow: 0 10px 24px rgba(29, 3, 4, .12);
+    }
+
+    .main {
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .content {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: auto;
+      padding: 14px 18px 26px;
+      scroll-behavior: smooth;
+    }
+
+    .content::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    .content::-webkit-scrollbar-track {
+      background: rgba(222, 224, 216, .35);
+      border-left: 1px solid rgba(29, 3, 4, .10);
+    }
+
+    .content::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, rgba(202, 108, 113, .55), rgba(213, 197, 186, .45));
+      border: 1px solid rgba(29, 3, 4, .16);
+      border-radius: 999px;
+    }
+
+    .content::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, rgba(202, 108, 113, .72), rgba(213, 197, 186, .55));
+    }
+
+    /* ========================= HEADER  ========================= */
+    .headerwrap {
+      flex: 0 0 auto;
+      padding: 18px 18px 0;
+    }
+
+    .header {
+      border: 1px solid var(--stroke);
+      border-radius: calc(var(--radius) + 2px);
+      overflow: hidden;
+      background: rgba(222, 224, 216, .25);
+      box-shadow: 0 12px 40px rgba(29, 3, 4, .14);
+    }
+
+    .headerimg {
+      height: 180px;
+      background:
+        linear-gradient(90deg, rgba(29, 3, 4, .55), rgba(29, 3, 4, .10)),
+        var(--img);
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .headerimg::after {
+      content: "";
+      position: absolute;
+      inset: -10%;
+      background:
+        radial-gradient(220px 140px at 20% 25%, var(--bloom), transparent 60%),
+        radial-gradient(180px 120px at 75% 35%, rgba(209, 166, 161, .28), transparent 60%),
+        radial-gradient(140px 90px at 55% 75%, rgba(255, 255, 255, .22), transparent 65%),
+        repeating-linear-gradient(20deg, rgba(255, 255, 255, .06) 0 2px, transparent 2px 12px);
+      mix-blend-mode: screen;
+      opacity: .9;
+      animation: bloomFloat 9s ease-in-out infinite;
+    }
+
+    .headerbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: end;
+      padding: 14px 16px 16px;
+      background: linear-gradient(180deg, rgba(222, 224, 216, .88), rgba(213, 197, 186, .55));
+      border-top: 1px solid rgba(29, 3, 4, .18);
+    }
+
+    .characterName {
+      margin: 0;
+      font-family: var(--fontTitle);
+      font-weight: 700;
+      font-size: 46px;
+      line-height: 1;
+      color: rgba(29, 3, 4, .92);
+      text-shadow: 0 10px 30px rgba(202, 108, 113, .15);
+    }
+
+    .characterSubtitle {
+      margin-top: 6px;
+      font-family: var(--fontUI);
+      font-size: 11px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: rgba(29, 3, 4, .70);
+    }
+
+    .headertags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .tag {
+      font-family: var(--fontUI);
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(29, 3, 4, .18);
+      background: rgba(222, 224, 216, .55);
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+
+    .tag:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px rgba(29, 3, 4, .12);
+      filter: brightness(1.02);
+    }
+
+    .sectionGrid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 14px;
+    }
+
+    .panel {
+      border: 1px solid rgba(29, 3, 4, .18);
+      border-radius: calc(var(--radius) + 2px);
+      background: rgba(222, 224, 216, .55);
+      box-shadow: 0 10px 30px rgba(29, 3, 4, .10);
+      overflow: hidden;
+      position: relative;
+      transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+    }
+
+    .panel:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 44px rgba(29, 3, 4, .14);
+      filter: saturate(1.02);
+    }
+
+    .panelHeader {
+      padding: 12px 14px;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(202, 108, 113, .18), transparent 55%),
+        linear-gradient(180deg, rgba(213, 197, 186, .45), rgba(222, 224, 216, .35));
+      border-bottom: 1px solid rgba(29, 3, 4, .14);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: baseline;
+    }
+
+    .panelHeader h2 {
+      margin: 0;
+      font-family: var(--fontUI);
+      font-size: 12px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: rgba(29, 3, 4, .82);
+    }
+
+    .panelHeader span {
+      font-family: var(--fontUI);
+      font-size: 10px;
+      letter-spacing: .14em;
+      color: rgba(29, 3, 4, .58);
+    }
+
+    .panelBody {
+      padding: 14px;
+      line-height: 1.55;
+      font-size: 13px;
+      color: rgba(29, 3, 4, .80);
+    }
+
+    .quote {
+      padding: 12px 12px 12px 14px;
+      border-left: 3px solid rgba(202, 108, 113, .55);
+      background: rgba(213, 197, 186, .22);
+      border-radius: 12px;
+      font-style: italic;
+    }
+
+    .divider {
+      height: 3px;
+      background: var(--blush);
+      margin: 15px auto;
+      position: relative;
+    }
+
+    .divider::before {
+      content: 'Data';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: -15px;
+      background: var(--blush);
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 0.85em;
+      font-weight: bold;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--paper);
+    }
+
+    .imageBlock {
+      border-radius: 16px;
+      border: 1px solid rgba(29, 3, 4, .18);
+      overflow: hidden;
+      position: relative;
+      background: rgba(222, 224, 216, .55);
+      transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+    }
+
+    .imageBlock:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 44px rgba(29, 3, 4, .14);
+      filter: brightness(1.03) saturate(1.04);
+    }
+
+    .imageBlock::after {
+      content: "";
+      position: absolute;
+      inset: -10%;
+      background:
+        radial-gradient(220px 140px at 20% 25%, var(--bloom), transparent 60%),
+        radial-gradient(180px 120px at 80% 35%, rgba(209, 166, 161, .26), transparent 60%),
+        radial-gradient(120px 90px at 55% 78%, rgba(255, 255, 255, .20), transparent 65%),
+        repeating-linear-gradient(25deg, rgba(255, 255, 255, .05) 0 2px, transparent 2px 12px);
+      mix-blend-mode: screen;
+      opacity: .92;
+      pointer-events: none;
+      animation: bloomFloat 10s ease-in-out infinite;
+    }
+
+    .imageCaption {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(29, 3, 4, .14);
+      background: rgba(222, 224, 216, .62);
+      font-family: var(--fontUI);
+      font-size: 10px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: .22s ease;
+    }
+
+    .imageBlock:hover .imageCaption {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .imageWide {
+      height: 200px;
+    }
+
+    .imagePortrait {
+      height: 300px;
+    }
+
+    .imageSquare {
+      height: 140px;
+    }
+
+    .imageMain {
+      height: auto;
+      aspect-ratio: 1 / 1;
+      position: relative;
+      border-radius: 50%;
+      width: 100%;
+      max-width: 270px;
+      overflow: visible;
+      margin: 0 auto;
+    }
+
+    .sakuraborder {
+      width: 130%;
+      /* Dynamic scaling based on imageMain */
+      left: -15%;
+      top: -15%;
+      position: absolute;
+    }
+
+    .details {
+      display: grid;
+      gap: 8px;
+    }
+
+    .detailRow {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 14px;
+      background: rgba(222, 224, 216, .35);
+      border: 1px solid rgba(29, 3, 4, .10);
+      transition: .22s ease;
+    }
+
+    .detailRow:hover {
+      background: rgba(222, 224, 216, .52);
+      border-color: rgba(29, 3, 4, .16);
+    }
+
+    .detailItem {
+      font-family: var(--fontUI);
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(29, 3, 4, .72);
+    }
+
+    .detailValue {
+      font-size: 13px;
+      color: rgba(29, 3, 4, .82);
+      font-weight: bold;
+    }
+
+    .meterGroup {
+      display: grid;
+      gap: 10px;
+    }
+
+    .barMeter {
+      border-radius: 14px;
+      border: 1px solid rgba(29, 3, 4, .14);
+      background: rgba(222, 224, 216, .35);
+      padding: 10px;
+    }
+
+    .barTop {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .barTitle {
+      font-family: var(--fontUI);
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(29, 3, 4, .78);
+    }
+
+    .barValue {
+      font-family: var(--fontUI);
+      font-size: 10px;
+      letter-spacing: .14em;
+      color: rgba(29, 3, 4, .58);
+    }
+
+    .barTrack {
+      height: 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(29, 3, 4, .12);
+      background: rgba(213, 197, 186, .25);
+      overflow: hidden;
+    }
+
+    .barFill {
+      height: 100%;
+      width: calc(var(--value) * 1%);
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(202, 108, 113, .75), rgba(213, 197, 186, .65));
+      box-shadow: 0 10px 20px rgba(202, 108, 113, .18);
+      transition: width .6s ease;
+    }
+
+    .splitColumns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .list {
+      border-radius: 14px;
+      border: 1px solid rgba(29, 3, 4, .14);
+      background: rgba(222, 224, 216, .35);
+      padding: 10px;
+    }
+
+    .list h3 {
+      margin: 0 0 8px 0;
+      font-family: var(--fontUI);
+      color: var(--rose);
+      font-size: 13px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .list h4 {
+      margin: 8px 0 8px 0;
+      font-family: var(--fontUI);
+      color: var(--rose);
+      font-size: 13px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .list p {
+      margin: 0;
+      font-size: 13px;
+      color: rgba(29, 3, 4, .78);
+      line-height: 1.5;
+    }
+
+    .chipRow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-style: normal;
+      font-family: var(--fontUI);
+      font-size: 10px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(29, 3, 4, .16);
+      background:
+        radial-gradient(circle at 25% 30%, rgba(202, 108, 113, .18), transparent 60%),
+        rgba(222, 224, 216, .55);
+      transition: .22s ease;
+    }
+
+    .chip:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px rgba(29, 3, 4, .10);
+    }
+
+    .aestheticLayout {
+      display: grid;
+      gap: 14px;
+    }
+
+    .screenSection {
+      border-radius: 16px;
+      border: 1px solid rgba(29, 3, 4, .14);
+      background:
+        linear-gradient(180deg, rgba(222, 224, 216, .66), rgba(213, 197, 186, .26));
+      overflow: hidden;
+      position: relative;
+    }
+
+    .screenSection::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(90deg, rgba(29, 3, 4, .06) 0 1px, transparent 1px 46px);
+      opacity: .35;
+      pointer-events: none;
+    }
+
+    .screenHeader {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(29, 3, 4, .12);
+      background:
+        radial-gradient(circle at 18% 20%, rgba(202, 108, 113, .18), transparent 55%),
+        linear-gradient(180deg, rgba(213, 197, 186, .40), rgba(222, 224, 216, .30));
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .screenHeader b {
+      font-family: var(--fontUI);
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .screenHeader span {
+      font-family: var(--fontUI);
+      font-size: 10px;
+      letter-spacing: .14em;
+      color: rgba(29, 3, 4, .58);
+    }
+
+    .kakejiku {
+      display: grid;
+      grid-template-columns: 45px 1fr;
+      /* widened slightly to fit the word */
+      gap: 12px;
+      padding: 14px;
+    }
+
+    .kakejikuMark {
+      border-radius: 12px;
+      border: 1px solid rgba(29, 3, 4, .14);
+      background:
+        radial-gradient(circle at 30% 20%, rgba(202, 108, 113, .22), transparent 60%),
+        linear-gradient(180deg, rgba(222, 224, 216, .75), rgba(213, 197, 186, .28));
+      display: grid;
+      place-items: center;
+      font-family: var(--fontTitle);
+      font-size: 16px;
+      /* increased slightly for cursive readability */
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: rgba(29, 3, 4, .84);
+      text-shadow: 0 10px 30px rgba(202, 108, 113, .18);
+    }
+
+    .kakejikuText {
+      border-radius: 14px;
+      border: 1px solid rgba(29, 3, 4, .12);
+      background: rgba(222, 224, 216, .45);
+      padding: 12px;
+      line-height: 1.6;
+    }
+
+    .lookAccordion details {
+      border-top: 1px solid rgba(29, 3, 4, .12);
+    }
+
+    .lookAccordion details:first-child {
+      border-top: 0;
+    }
+
+    .lookAccordion summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--fontUI);
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: rgba(29, 3, 4, .80);
+      transition: background .22s ease;
+    }
+
+    .lookAccordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .lookAccordion summary:hover {
+      background: rgba(222, 224, 216, .40);
+    }
+
+    .lookAccordion summary .hint {
+      letter-spacing: .14em;
+      color: rgba(29, 3, 4, .58);
+    }
+
+    .lookAccordion details[open] summary {
+      background:
+        radial-gradient(circle at 18% 20%, rgba(202, 108, 113, .14), transparent 55%),
+        rgba(222, 224, 216, .45);
+    }
+
+    .lookContent {
+      padding: 0 14px 14px;
+      display: grid;
+      gap: 10px;
+      animation: foldOpen .28s ease;
+    }
+
+    @keyframes foldOpen {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
       }
 
-      .sakuraBlossom {
-        position: absolute;
-        width: 200px;
-        bottom: 0;
-        left: -80px;
-        pointer-events: none;
-      }
-
-      body {
-        margin: 2.5vh auto;
-        background: #121212;
-      }
-
-      .bg {
-        height: 95vh; /* Scales with screen height */
-        min-height: 600px;
-        border: 1px solid var(--stroke);
-        border-radius: var(--radius);
-        overflow: hidden;
-        position: relative;
-        box-shadow: var(--shadow);
-        background:
-          radial-gradient(1200px 600px at 30% -10%, rgba(202, 108, 113, .22), transparent 60%),
-          radial-gradient(900px 500px at 110% 10%, rgba(209, 166, 161, .22), transparent 55%),
-          linear-gradient(180deg, var(--paper), var(--paper2));
-        box-sizing: border-box;
-      }
-
-      .bg::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background:
-          repeating-linear-gradient(15deg, rgba(29, 3, 4, .03) 0 2px, transparent 2px 10px),
-          radial-gradient(circle at 20% 40%, rgba(222, 224, 216, .35), transparent 55%),
-          radial-gradient(circle at 80% 20%, rgba(209, 166, 161, .20), transparent 60%);
-        mix-blend-mode: multiply;
-        opacity: .55;
-        pointer-events: none;
-      }
-
-      .bg::after {
-        content: "";
-        position: absolute;
-        inset: -30%;
-        background:
-          radial-gradient(circle at 30% 25%, rgba(255, 255, 255, .22), transparent 55%),
-          radial-gradient(circle at 75% 60%, rgba(202, 108, 113, .16), transparent 60%),
-          radial-gradient(circle at 50% 85%, rgba(213, 197, 186, .18), transparent 65%);
-        filter: blur(18px);
-        opacity: .65;
-        pointer-events: none;
-        animation: glowDrift 12s ease-in-out infinite;
-      }
-
-      @keyframes glowDrift {
-        0% { transform: translate3d(0, 0, 0) rotate(0deg); }
-        50% { transform: translate3d(20px, -14px, 0) rotate(2deg); }
-        100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-      }
-
-      .layi {
-        height: 100%;
-        display: grid;
-        grid-template-columns: 120px 1fr;
-        position: relative;
-      }
-
-      .sidebar {
-        border-right: 1px solid var(--stroke);
-        background: linear-gradient(180deg, rgba(222, 224, 216, .55), rgba(213, 197, 186, .18));
-      }
-
-      .inside {
-        padding: 18px 12px;
-        display: grid;
-        gap: 12px;
-        align-content: start;
-        position: sticky;
-        top: 0;
-      }
-
-      .navarea:hover .navigation button {
+      to {
         opacity: 1;
         transform: translateY(0);
-        pointer-events: auto;
       }
-
-      .fanButton {
-        width: 56px;
-        height: 56px;
-        margin: 6px auto 0;
-        border-radius: 16px;
-        border: 1px solid var(--stroke);
-        background:
-          radial-gradient(circle at 30% 25%, rgba(202, 108, 113, .35), transparent 60%),
-          radial-gradient(circle at 80% 70%, rgba(209, 166, 161, .35), transparent 60%),
-          linear-gradient(180deg, rgba(222, 224, 216, .70), rgba(213, 197, 186, .38));
-        box-shadow: 0 10px 30px rgba(29, 3, 4, .15);
-        display: grid;
-        place-items: center;
-        transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
-      }
-
-      .fanButton:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 16px 42px rgba(29, 3, 4, .18);
-        filter: brightness(1.03);
-      }
-
-      .fanButton img {
-        width: 48px;
-        opacity: .95;
-      }
-
-      .navLabel {
-        font-family: var(--fontUI);
-        font-size: 10px;
-        letter-spacing: .22em;
-        text-transform: uppercase;
-        text-align: center;
-        color: rgba(29, 3, 4, .70);
-      }
-
-      .navigation {
-        display: grid;
-        gap: 8px;
-        margin: 6px auto 0;
-        width: 64px;
-      }
-
-      .navigation button {
-        all: unset;
-        cursor: pointer;
-        width: 64px;
-        padding: 13px 8px;
-        border-radius: 14px;
-        border: 1px solid transparent;
-        text-align: left;
-        font-family: var(--fontUI);
-        font-size: 10px;
-        letter-spacing: .18em;
-        text-transform: uppercase;
-        color: rgba(29, 3, 4, .78);
-        background: rgba(222, 224, 216, .25);
-        transition: .22s ease;
-        text-align: center;
-        opacity: 0;
-        transform: translateY(-6px);
-        pointer-events: none;
-      }
-
-      .navigation button:hover {
-        border-color: rgba(29, 3, 4, .22);
-        background:
-          radial-gradient(circle at 30% 30%, rgba(202, 108, 113, .22), transparent 60%),
-          rgba(222, 224, 216, .55);
-        box-shadow: 0 10px 24px rgba(29, 3, 4, .12);
-      }
-
-      .main {
-        overflow: auto;
-        display: flex;
-        flex-direction: column;
-        min-width: 0;
-      }
-
-      .content {
-        flex: 1 1 auto;
-        min-height: 0;
-        overflow: auto;
-        padding: 14px 18px 26px;
-        scroll-behavior: smooth;
-      }
-
-      .content::-webkit-scrollbar { width: 10px; }
-      .content::-webkit-scrollbar-track {
-        background: rgba(222, 224, 216, .35);
-        border-left: 1px solid rgba(29, 3, 4, .10);
-      }
-      .content::-webkit-scrollbar-thumb {
-        background: linear-gradient(180deg, rgba(202, 108, 113, .55), rgba(213, 197, 186, .45));
-        border: 1px solid rgba(29, 3, 4, .16);
-        border-radius: 999px;
-      }
-      .content::-webkit-scrollbar-thumb:hover {
-        background: linear-gradient(180deg, rgba(202, 108, 113, .72), rgba(213, 197, 186, .55));
-      }
-
-      /* ========================= HEADER  ========================= */
-      .headerwrap {
-        flex: 0 0 auto;
-        padding: 18px 18px 0;
-      }
-
-      .header {
-        border: 1px solid var(--stroke);
-        border-radius: calc(var(--radius) + 2px);
-        overflow: hidden;
-        background: rgba(222, 224, 216, .25);
-        box-shadow: 0 12px 40px rgba(29, 3, 4, .14);
-      }
-
-      .headerimg {
-        height: 180px;
-        background:
-          linear-gradient(90deg, rgba(29, 3, 4, .55), rgba(29, 3, 4, .10)),
-          var(--img);
-        background-size: cover;
-        background-position: center;
-        position: relative;
-      }
-
-      .headerimg::after {
-        content: "";
-        position: absolute;
-        inset: -10%;
-        background:
-          radial-gradient(220px 140px at 20% 25%, var(--bloom), transparent 60%),
-          radial-gradient(180px 120px at 75% 35%, rgba(209, 166, 161, .28), transparent 60%),
-          radial-gradient(140px 90px at 55% 75%, rgba(255, 255, 255, .22), transparent 65%),
-          repeating-linear-gradient(20deg, rgba(255, 255, 255, .06) 0 2px, transparent 2px 12px);
-        mix-blend-mode: screen;
-        opacity: .9;
-        animation: bloomFloat 9s ease-in-out infinite;
-      }
-
-      .headerbar {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        gap: 14px;
-        align-items: end;
-        padding: 14px 16px 16px;
-        background: linear-gradient(180deg, rgba(222, 224, 216, .88), rgba(213, 197, 186, .55));
-        border-top: 1px solid rgba(29, 3, 4, .18);
-      }
-
-      .characterName {
-        margin: 0;
-        font-family: var(--fontTitle);
-        font-weight: 700;
-        font-size: 46px;
-        line-height: 1;
-        color: rgba(29, 3, 4, .92);
-        text-shadow: 0 10px 30px rgba(202, 108, 113, .15);
-      }
-
-      .characterSubtitle {
-        margin-top: 6px;
-        font-family: var(--fontUI);
-        font-size: 11px;
-        letter-spacing: .22em;
-        text-transform: uppercase;
-        color: rgba(29, 3, 4, .70);
-      }
-
-      .headertags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        justify-content: flex-end;
-      }
-
-      .tag {
-        font-family: var(--fontUI);
-        font-size: 10px;
-        letter-spacing: .16em;
-        text-transform: uppercase;
-        padding: 8px 10px;
-        border-radius: 999px;
-        border: 1px solid rgba(29, 3, 4, .18);
-        background: rgba(222, 224, 216, .55);
-        transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
-      }
-
-      .tag:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 14px 26px rgba(29, 3, 4, .12);
-        filter: brightness(1.02);
-      }
-
-      .sectionGrid {
-        display: grid;
-        grid-template-columns: 1.15fr .85fr;
-        gap: 14px;
-      }
-
-      .panel {
-        border: 1px solid rgba(29, 3, 4, .18);
-        border-radius: calc(var(--radius) + 2px);
-        background: rgba(222, 224, 216, .55);
-        box-shadow: 0 10px 30px rgba(29, 3, 4, .10);
-        overflow: hidden;
-        position: relative;
-        transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
-      }
-
-      .panel:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 18px 44px rgba(29, 3, 4, .14);
-        filter: saturate(1.02);
-      }
-
-      .panelHeader {
-        padding: 12px 14px;
-        background:
-          radial-gradient(circle at 20% 10%, rgba(202, 108, 113, .18), transparent 55%),
-          linear-gradient(180deg, rgba(213, 197, 186, .45), rgba(222, 224, 216, .35));
-        border-bottom: 1px solid rgba(29, 3, 4, .14);
-        display: flex;
-        justify-content: space-between;
-        gap: 10px;
-        align-items: baseline;
-      }
-
-      .panelHeader h2 {
-        margin: 0;
-        font-family: var(--fontUI);
-        font-size: 12px;
-        letter-spacing: .22em;
-        text-transform: uppercase;
-        color: rgba(29, 3, 4, .82);
-      }
-
-      .panelHeader span {
-        font-family: var(--fontUI);
-        font-size: 10px;
-        letter-spacing: .14em;
-        color: rgba(29, 3, 4, .58);
-      }
-
-      .panelBody {
-        padding: 14px;
-        line-height: 1.55;
-        font-size: 13px;
-        color: rgba(29, 3, 4, .80);
-      }
-
-      .quote {
-        padding: 12px 12px 12px 14px;
-        border-left: 3px solid rgba(202, 108, 113, .55);
-        background: rgba(213, 197, 186, .22);
-        border-radius: 12px;
-        font-style: italic;
-      }
-
-      .divider {
-        height: 3px;
-        background: var(--blush);
-        margin: 15px auto;
-        position: relative;
-      }
-
-      .divider::before {
-        content: 'Data';
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
-        top: -15px;
-        background: var(--blush);
-        padding: 4px 12px;
-        border-radius: 12px;
-        font-size: 0.85em;
-        font-weight: bold;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: var(--paper);
-      }
-
-      .imageBlock {
-        border-radius: 16px;
-        border: 1px solid rgba(29, 3, 4, .18);
-        overflow: hidden;
-        position: relative;
-        background: rgba(222, 224, 216, .55);
-        transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
-      }
-
-      .imageBlock:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 18px 44px rgba(29, 3, 4, .14);
-        filter: brightness(1.03) saturate(1.04);
-      }
-
-      .imageBlock::after {
-        content: "";
-        position: absolute;
-        inset: -10%;
-        background:
-          radial-gradient(220px 140px at 20% 25%, var(--bloom), transparent 60%),
-          radial-gradient(180px 120px at 80% 35%, rgba(209, 166, 161, .26), transparent 60%),
-          radial-gradient(120px 90px at 55% 78%, rgba(255, 255, 255, .20), transparent 65%),
-          repeating-linear-gradient(25deg, rgba(255, 255, 255, .05) 0 2px, transparent 2px 12px);
-        mix-blend-mode: screen;
-        opacity: .92;
-        pointer-events: none;
-        animation: bloomFloat 10s ease-in-out infinite;
-      }
-
-      .imageCaption {
-        position: absolute;
-        left: 10px;
-        right: 10px;
-        bottom: 10px;
-        padding: 8px 10px;
-        border-radius: 14px;
-        border: 1px solid rgba(29, 3, 4, .14);
-        background: rgba(222, 224, 216, .62);
-        font-family: var(--fontUI);
-        font-size: 10px;
-        letter-spacing: .14em;
-        text-transform: uppercase;
-        opacity: 0;
-        transform: translateY(6px);
-        transition: .22s ease;
-      }
-
-      .imageBlock:hover .imageCaption {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      .imageWide { height: 200px; }
-      .imagePortrait { height: 300px; }
-      .imageSquare { height: 140px; }
-      
-      .imageMain {
-        height: auto;
-        aspect-ratio: 1 / 1;
-        position: relative;
-        border-radius: 50%;
-        width: 100%;
-        max-width: 270px;
-        overflow: visible;
-        margin: 0 auto;
-      }
-
-      .sakuraborder {
-        width: 130%; /* Dynamic scaling based on imageMain */
-        left: -15%;
-        top: -15%;
-        position: absolute;
-      }
-
-      .details { display: grid; gap: 8px; }
-
-      .detailRow {
-        display: grid;
-        grid-template-columns: 110px 1fr;
-        gap: 10px;
-        padding: 10px;
-        border-radius: 14px;
-        background: rgba(222, 224, 216, .35);
-        border: 1px solid rgba(29, 3, 4, .10);
-        transition: .22s ease;
-      }
-
-      .detailRow:hover {
-        background: rgba(222, 224, 216, .52);
-        border-color: rgba(29, 3, 4, .16);
-      }
-
-      .detailItem {
-        font-family: var(--fontUI);
-        font-size: 10px;
-        letter-spacing: .18em;
-        text-transform: uppercase;
-        color: rgba(29, 3, 4, .72);
-      }
-
-      .detailValue {
-        font-size: 13px;
-        color: rgba(29, 3, 4, .82);
-        font-weight: bold;
-      }
-
-      .meterGroup { display: grid; gap: 10px; }
-
-      .barMeter {
-        border-radius: 14px;
-        border: 1px solid rgba(29, 3, 4, .14);
-        background: rgba(222, 224, 216, .35);
-        padding: 10px;
-      }
-
-      .barTop {
-        display: flex;
-        justify-content: space-between;
-        gap: 10px;
-        align-items: baseline;
-        margin-bottom: 8px;
-      }
-
-      .barTitle {
-        font-family: var(--fontUI);
-        font-size: 10px;
-        letter-spacing: .18em;
-        text-transform: uppercase;
-        color: rgba(29, 3, 4, .78);
-      }
-
-      .barValue {
-        font-family: var(--fontUI);
-        font-size: 10px;
-        letter-spacing: .14em;
-        color: rgba(29, 3, 4, .58);
-      }
-
-      .barTrack {
-        height: 10px;
-        border-radius: 999px;
-        border: 1px solid rgba(29, 3, 4, .12);
-        background: rgba(213, 197, 186, .25);
-        overflow: hidden;
-      }
-
-      .barFill {
-        height: 100%;
-        width: calc(var(--value) * 1%);
-        border-radius: 999px;
-        background: linear-gradient(90deg, rgba(202, 108, 113, .75), rgba(213, 197, 186, .65));
-        box-shadow: 0 10px 20px rgba(202, 108, 113, .18);
-        transition: width .6s ease;
-      }
-
-      .splitColumns {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
-
-      .list {
-        border-radius: 14px;
-        border: 1px solid rgba(29, 3, 4, .14);
-        background: rgba(222, 224, 216, .35);
-        padding: 10px;
-      }
-
-      .list h3 {
-        margin: 0 0 8px 0;
-        font-family: var(--fontUI);
-        color: var(--rose);
-        font-size: 13px;
-        letter-spacing: .18em;
-        text-transform: uppercase;
-      }
-
-      .list h4 {
-        margin: 8px 0 8px 0;
-        font-family: var(--fontUI);
-        color: var(--rose);
-        font-size: 13px;
-        letter-spacing: .18em;
-        text-transform: uppercase;
-      }
-
-      .list p {
-        margin: 0;
-        font-size: 13px;
-        color: rgba(29, 3, 4, .78);
-        line-height: 1.5;
-      }
-
-      .chipRow {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-
-      .chip {
-        font-style: normal;
-        font-family: var(--fontUI);
-        font-size: 10px;
-        letter-spacing: .14em;
-        text-transform: uppercase;
-        padding: 8px 10px;
-        border-radius: 999px;
-        border: 1px solid rgba(29, 3, 4, .16);
-        background:
-          radial-gradient(circle at 25% 30%, rgba(202, 108, 113, .18), transparent 60%),
-          rgba(222, 224, 216, .55);
-        transition: .22s ease;
-      }
-
-      .chip:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 14px 26px rgba(29, 3, 4, .10);
-      }
-
-      .aestheticLayout { display: grid; gap: 14px; }
-
-      .screenSection {
-        border-radius: 16px;
-        border: 1px solid rgba(29, 3, 4, .14);
-        background:
-          linear-gradient(180deg, rgba(222, 224, 216, .66), rgba(213, 197, 186, .26));
-        overflow: hidden;
-        position: relative;
-      }
-
-      .screenSection::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background:
-          repeating-linear-gradient(90deg, rgba(29, 3, 4, .06) 0 1px, transparent 1px 46px);
-        opacity: .35;
-        pointer-events: none;
-      }
-
-      .screenHeader {
-        padding: 12px 14px;
-        border-bottom: 1px solid rgba(29, 3, 4, .12);
-        background:
-          radial-gradient(circle at 18% 20%, rgba(202, 108, 113, .18), transparent 55%),
-          linear-gradient(180deg, rgba(213, 197, 186, .40), rgba(222, 224, 216, .30));
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 10px;
-      }
-
-      .screenHeader b {
-        font-family: var(--fontUI);
-        font-size: 10px;
-        letter-spacing: .22em;
-        text-transform: uppercase;
-      }
-
-      .screenHeader span {
-        font-family: var(--fontUI);
-        font-size: 10px;
-        letter-spacing: .14em;
-        color: rgba(29, 3, 4, .58);
-      }
-
-      .kakejiku {
-        display: grid;
-        grid-template-columns: 45px 1fr; /* widened slightly to fit the word */
-        gap: 12px;
-        padding: 14px;
-      }
-
-      .kakejikuMark {
-        border-radius: 12px;
-        border: 1px solid rgba(29, 3, 4, .14);
-        background:
-          radial-gradient(circle at 30% 20%, rgba(202, 108, 113, .22), transparent 60%),
-          linear-gradient(180deg, rgba(222, 224, 216, .75), rgba(213, 197, 186, .28));
-        display: grid;
-        place-items: center;
-        font-family: var(--fontTitle);
-        font-size: 16px; /* increased slightly for cursive readability */
-        font-weight: 700;
-        letter-spacing: 0.05em;
-        color: rgba(29, 3, 4, .84);
-        text-shadow: 0 10px 30px rgba(202, 108, 113, .18);
-      }
-
-      .kakejikuText {
-        border-radius: 14px;
-        border: 1px solid rgba(29, 3, 4, .12);
-        background: rgba(222, 224, 216, .45);
-        padding: 12px;
-        line-height: 1.6;
-      }
-
-      .lookAccordion details { border-top: 1px solid rgba(29, 3, 4, .12); }
-      .lookAccordion details:first-child { border-top: 0; }
-
-      .lookAccordion summary {
-        list-style: none;
-        cursor: pointer;
-        padding: 12px 14px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px;
-        font-family: var(--fontUI);
-        font-size: 10px;
-        letter-spacing: .22em;
-        text-transform: uppercase;
-        color: rgba(29, 3, 4, .80);
-        transition: background .22s ease;
-      }
-
-      .lookAccordion summary::-webkit-details-marker { display: none; }
-      .lookAccordion summary:hover { background: rgba(222, 224, 216, .40); }
-      .lookAccordion summary .hint {
-        letter-spacing: .14em;
-        color: rgba(29, 3, 4, .58);
-      }
-
-      .lookAccordion details[open] summary {
-        background:
-          radial-gradient(circle at 18% 20%, rgba(202, 108, 113, .14), transparent 55%),
-          rgba(222, 224, 216, .45);
-      }
-
-      .lookContent {
-        padding: 0 14px 14px;
-        display: grid;
-        gap: 10px;
-        animation: foldOpen .28s ease;
-      }
-
-      @keyframes foldOpen {
-        from { opacity: 0; transform: translateY(8px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-
-      .lookGrid {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: 10px;
-      }
-
-      .lookGrid .imageBlock { height: 128px; }
-
-      .paletteSwatches {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        justify-content: center;
-        align-items: center;
-      }
-
-      .swatchLabel {
-        margin-top: 6px;
-        font-family: var(--fontUI);
-        font-size: 9px;
-        letter-spacing: .18em;
-        text-transform: uppercase;
-        color: rgba(29, 3, 4, .62);
-        text-align: center;
-      }
-
-      .swatch {
-        height: 44px;
-        width: 44px;
-        border-radius: 14px;
-        border: 1px solid rgba(29, 3, 4, .16);
-        box-shadow: 0 10px 26px rgba(29, 3, 4, .10);
-        position: relative;
-        overflow: hidden;
-      }
-
-      .swatch::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, .26), transparent 55%);
-        opacity: .9;
-      }
-
+    }
+
+    .lookGrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    .lookGrid .imageBlock {
+      height: 128px;
+    }
+
+    .paletteSwatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .swatchLabel {
+      margin-top: 6px;
+      font-family: var(--fontUI);
+      font-size: 9px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(29, 3, 4, .62);
+      text-align: center;
+    }
+
+    .swatch {
+      height: 44px;
+      width: 44px;
+      border-radius: 14px;
+      border: 1px solid rgba(29, 3, 4, .16);
+      box-shadow: 0 10px 26px rgba(29, 3, 4, .10);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .swatch::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, .26), transparent 55%);
+      opacity: .9;
+    }
+
+    .masonry {
+      column-count: 3;
+      column-gap: 10px;
+    }
+
+    .masonryItem {
+      break-inside: avoid;
+      margin: 0 0 10px 0;
+    }
+
+    .masonry .imageBlock {
+      width: 100%;
+    }
+
+    .relationsStack {
+      display: grid;
+      gap: 10px;
+    }
+
+    .relationEntry {
+      border-radius: 18px;
+      border: 1px solid rgba(29, 3, 4, .14);
+      background:
+        radial-gradient(220px 140px at 16% 20%, rgba(202, 108, 113, .12), transparent 60%),
+        linear-gradient(180deg, rgba(222, 224, 216, .62), rgba(213, 197, 186, .22));
+      overflow: hidden;
+      transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+    }
+
+    .relationEntry:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 44px rgba(29, 3, 4, .14);
+      filter: saturate(1.02);
+    }
+
+    .relationEntryHeader {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(29, 3, 4, .12);
+      background:
+        radial-gradient(circle at 18% 20%, rgba(202, 108, 113, .16), transparent 55%),
+        linear-gradient(180deg, rgba(213, 197, 186, .35), rgba(222, 224, 216, .25));
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-family: var(--fontUI);
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: rgba(29, 3, 4, .75);
+    }
+
+    .relationEntryBody {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 12px;
+      padding: 12px;
+    }
+
+    .relationLeft {
+      display: grid;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .relationAvatarLarge {
+      height: 160px;
+      border-radius: 16px;
+      border: 1px solid rgba(29, 3, 4, .16);
+      overflow: hidden;
+      position: relative;
+      background: rgba(222, 224, 216, .40);
+    }
+
+    .relationAvatarLarge::after {
+      content: "";
+      position: absolute;
+      inset: -10%;
+      background:
+        radial-gradient(220px 140px at 20% 25%, var(--bloom), transparent 60%),
+        radial-gradient(180px 120px at 80% 35%, rgba(209, 166, 161, .26), transparent 60%),
+        radial-gradient(120px 90px at 55% 78%, rgba(255, 255, 255, .20), transparent 65%),
+        repeating-linear-gradient(25deg, rgba(255, 255, 255, .05) 0 2px, transparent 2px 12px);
+      mix-blend-mode: screen;
+      opacity: .92;
+      pointer-events: none;
+      animation: bloomFloat 10s ease-in-out infinite;
+    }
+
+    .relationIdentity {
+      border-radius: 16px;
+      border: 1px solid rgba(29, 3, 4, .12);
+      background: rgba(222, 224, 216, .50);
+      padding: 10px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .relationNameLine {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .relationName {
+      margin: 0;
+      font-family: var(--fontUI);
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(29, 3, 4, .82);
+    }
+
+    .relationType {
+      display: inline-block;
+      padding: 6px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(29, 3, 4, .16);
+      background: rgba(222, 224, 216, .55);
+      font-family: var(--fontUI);
+      font-size: 10px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(29, 3, 4, .70);
+    }
+
+    .relationQuote {
+      margin: 0;
+      padding: 10px;
+      border-radius: 14px;
+      border-left: 3px solid rgba(202, 108, 113, .55);
+      background: rgba(213, 197, 186, .18);
+      font-style: italic;
+      color: rgba(29, 3, 4, .78);
+      font-size: 12px;
+    }
+
+    .relationRight {
+      display: grid;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .relationTextScroll {
+      height: 190px;
+      overflow: auto;
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(29, 3, 4, .12);
+      background: rgba(222, 224, 216, .55);
+      line-height: 1.55;
+      color: rgba(29, 3, 4, .78);
+    }
+
+    .relationTextScroll::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .relationTextScroll::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, rgba(202, 108, 113, .55), rgba(213, 197, 186, .45));
+      border: 1px solid rgba(29, 3, 4, .14);
+      border-radius: 999px;
+    }
+
+    .relationMoments {
+      display: grid;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 16px;
+      border: 1px solid rgba(29, 3, 4, .12);
+      background: rgba(222, 224, 216, .40);
+    }
+
+    .relationMoments h4 {
+      margin: 0;
+      font-family: var(--fontUI);
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: rgba(29, 3, 4, .72);
+    }
+
+    .relationMoments p {
+      margin: 0;
+      font-size: 13px;
+      color: rgba(29, 3, 4, .76);
+      line-height: 1.5;
+    }
+
+    .tabContent {
+      display: none;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity .28s ease, transform .28s ease;
+      will-change: opacity, transform;
+    }
+
+    .tabContent.isActive {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tabContent.isFadingOut {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .code {
+      margin: 15px auto;
+      font: 1.5em var(--fontTitle);
+      text-align: center;
+      color: var(--blush);
+      cursor: pointer;
+      transition: transform .5s;
+      text-shadow: 0px 0px 5px;
+    }
+
+    a {
+      color: var(--blush);
+      text-decoration: none;
+    }
+
+    a:visited {
+      color: var(--blush);
+    }
+
+    a:link {
+      color: var(--blush);
+    }
+
+    /* ========================= RESPONSIVE MEDIA QUERIES ========================= */
+    @media (max-width: 1200px) {
       .masonry {
-        column-count: 3;
-        column-gap: 10px;
+        column-count: 2;
       }
+    }
 
-      .masonryItem {
-        break-inside: avoid;
-        margin: 0 0 10px 0;
-      }
-
-      .masonry .imageBlock { width: 100%; }
-
-      .relationsStack { display: grid; gap: 10px; }
-
-      .relationEntry {
-        border-radius: 18px;
-        border: 1px solid rgba(29, 3, 4, .14);
-        background:
-          radial-gradient(220px 140px at 16% 20%, rgba(202, 108, 113, .12), transparent 60%),
-          linear-gradient(180deg, rgba(222, 224, 216, .62), rgba(213, 197, 186, .22));
-        overflow: hidden;
-        transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
-      }
-
-      .relationEntry:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 18px 44px rgba(29, 3, 4, .14);
-        filter: saturate(1.02);
-      }
-
-      .relationEntryHeader {
-        padding: 10px 12px;
-        border-bottom: 1px solid rgba(29, 3, 4, .12);
-        background:
-          radial-gradient(circle at 18% 20%, rgba(202, 108, 113, .16), transparent 55%),
-          linear-gradient(180deg, rgba(213, 197, 186, .35), rgba(222, 224, 216, .25));
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 10px;
-        font-family: var(--fontUI);
-        font-size: 10px;
-        letter-spacing: .22em;
-        text-transform: uppercase;
-        color: rgba(29, 3, 4, .75);
+    @media (max-width: 992px) {
+      .sectionGrid {
+        grid-template-columns: 1fr;
       }
 
       .relationEntryBody {
-        display: grid;
-        grid-template-columns: 220px 1fr;
-        gap: 12px;
-        padding: 12px;
-      }
-
-      .relationLeft {
-        display: grid;
-        gap: 10px;
-        min-width: 0;
+        grid-template-columns: 1fr;
       }
 
       .relationAvatarLarge {
-        height: 160px;
-        border-radius: 16px;
-        border: 1px solid rgba(29, 3, 4, .16);
-        overflow: hidden;
+        height: 200px;
+        width: auto;
+        max-width: 250px;
+        margin: 0 auto;
+      }
+
+      .splitColumns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .bg {
+        height: 98vh;
+      }
+
+      .layi {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+      }
+
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--stroke);
+      }
+
+      .inside {
         position: relative;
-        background: rgba(222, 224, 216, .40);
-      }
-
-      .relationAvatarLarge::after {
-        content: "";
-        position: absolute;
-        inset: -10%;
-        background:
-          radial-gradient(220px 140px at 20% 25%, var(--bloom), transparent 60%),
-          radial-gradient(180px 120px at 80% 35%, rgba(209, 166, 161, .26), transparent 60%),
-          radial-gradient(120px 90px at 55% 78%, rgba(255, 255, 255, .20), transparent 65%),
-          repeating-linear-gradient(25deg, rgba(255, 255, 255, .05) 0 2px, transparent 2px 12px);
-        mix-blend-mode: screen;
-        opacity: .92;
-        pointer-events: none;
-        animation: bloomFloat 10s ease-in-out infinite;
-      }
-
-      .relationIdentity {
-        border-radius: 16px;
-        border: 1px solid rgba(29, 3, 4, .12);
-        background: rgba(222, 224, 216, .50);
-        padding: 10px;
-        display: grid;
-        gap: 8px;
-      }
-
-      .relationNameLine {
         display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 10px;
-      }
-
-      .relationName {
-        margin: 0;
-        font-family: var(--fontUI);
-        font-size: 11px;
-        letter-spacing: .18em;
-        text-transform: uppercase;
-        color: rgba(29, 3, 4, .82);
-      }
-
-      .relationType {
-        display: inline-block;
-        padding: 6px 8px;
-        border-radius: 999px;
-        border: 1px solid rgba(29, 3, 4, .16);
-        background: rgba(222, 224, 216, .55);
-        font-family: var(--fontUI);
-        font-size: 10px;
-        letter-spacing: .14em;
-        text-transform: uppercase;
-        color: rgba(29, 3, 4, .70);
-      }
-
-      .relationQuote {
-        margin: 0;
+        flex-direction: column;
+        align-items: center;
         padding: 10px;
-        border-radius: 14px;
-        border-left: 3px solid rgba(202, 108, 113, .55);
-        background: rgba(213, 197, 186, .18);
-        font-style: italic;
-        color: rgba(29, 3, 4, .78);
-        font-size: 12px;
+        z-index: 10;
       }
 
-      .relationRight {
-        display: grid;
-        gap: 10px;
-        min-width: 0;
-      }
-
-      .relationTextScroll {
-        height: 190px;
-        overflow: auto;
-        padding: 12px;
-        border-radius: 16px;
-        border: 1px solid rgba(29, 3, 4, .12);
-        background: rgba(222, 224, 216, .55);
-        line-height: 1.55;
-        color: rgba(29, 3, 4, .78);
-      }
-
-      .relationTextScroll::-webkit-scrollbar { width: 8px; }
-      .relationTextScroll::-webkit-scrollbar-thumb {
-        background: linear-gradient(180deg, rgba(202, 108, 113, .55), rgba(213, 197, 186, .45));
-        border: 1px solid rgba(29, 3, 4, .14);
-        border-radius: 999px;
-      }
-
-      .relationMoments {
-        display: grid;
-        gap: 8px;
-        padding: 10px;
-        border-radius: 16px;
-        border: 1px solid rgba(29, 3, 4, .12);
-        background: rgba(222, 224, 216, .40);
-      }
-
-      .relationMoments h4 {
-        margin: 0;
-        font-family: var(--fontUI);
-        font-size: 10px;
-        letter-spacing: .22em;
-        text-transform: uppercase;
-        color: rgba(29, 3, 4, .72);
-      }
-
-      .relationMoments p {
-        margin: 0;
-        font-size: 13px;
-        color: rgba(29, 3, 4, .76);
-        line-height: 1.5;
-      }
-
-      .tabContent {
+      .fanButton {
         display: none;
-        opacity: 0;
-        transform: translateY(8px);
-        transition: opacity .28s ease, transform .28s ease;
-        will-change: opacity, transform;
       }
 
-      .tabContent.isActive {
-        display: block;
+      .navLabel {
+        display: none;
+      }
+
+      /* Mobile horizontal navigation */
+      .navigation {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        width: 100%;
+        justify-content: center;
+        gap: 8px;
+        margin: 0;
+      }
+
+      .navigation button {
+        width: auto;
+        padding: 8px 14px;
         opacity: 1;
         transform: translateY(0);
+        pointer-events: auto;
+        font-size: 11px;
       }
 
-      .tabContent.isFadingOut {
-        opacity: 0;
-        transform: translateY(12px);
-      }
-
-      .code {
-        margin: 15px auto;
-        font: 1.5em var(--fontTitle);
+      /* Header adjustments */
+      .headerbar {
+        grid-template-columns: 1fr;
         text-align: center;
-        color: var(--blush);
-        cursor: pointer;
-        transition: transform .5s;
-        text-shadow: 0px 0px 5px;
+        justify-items: center;
       }
 
-      a { color: var(--blush); text-decoration: none; }
-      a:visited { color: var(--blush); }
-      a:link { color: var(--blush); }
-
-      /* ========================= RESPONSIVE MEDIA QUERIES ========================= */
-      @media (max-width: 1200px) {
-        .masonry { column-count: 2; }
+      .headertags {
+        justify-content: center;
       }
 
-      @media (max-width: 992px) {
-        .sectionGrid { grid-template-columns: 1fr; }
-        .relationEntryBody { grid-template-columns: 1fr; }
-        .relationAvatarLarge { height: 200px; width: auto; max-width: 250px; margin: 0 auto; }
-        .splitColumns { grid-template-columns: 1fr; }
+      .characterName {
+        font-size: 28px;
       }
 
-      @media (max-width: 768px) {
-        .bg { 
-          height: 98vh; 
-        }
-        .layi { 
-          grid-template-columns: 1fr; 
-          grid-template-rows: auto 1fr; 
-        }
-        .sidebar { 
-          border-right: none; 
-          border-bottom: 1px solid var(--stroke); 
-        }
-        .inside { 
-          position: relative; 
-          display: flex; 
-          flex-direction: column; 
-          align-items: center; 
-          padding: 10px; 
-          z-index: 10; 
-        }
-        .fanButton { display: none; }
-        .navLabel { display: none; }
-        
-        /* Mobile horizontal navigation */
-        .navigation { 
-          display: flex; 
-          flex-direction: row; 
-          flex-wrap: wrap; 
-          width: 100%; 
-          justify-content: center; 
-          gap: 8px; 
-          margin: 0; 
-        }
-        .navigation button { 
-          width: auto; 
-          padding: 8px 14px; 
-          opacity: 1; 
-          transform: translateY(0); 
-          pointer-events: auto; 
-          font-size: 11px; 
-        }
-        
-        /* Header adjustments */
-        .headerbar { 
-          grid-template-columns: 1fr; 
-          text-align: center; 
-          justify-items: center; 
-        }
-        .headertags { justify-content: center; }
-        .characterName { font-size: 28px; }
-        
-        /* Layout adjustments */
-        .lookGrid { grid-template-columns: 1fr; }
-        .masonry { column-count: 1; }
-        .detailRow { 
-          grid-template-columns: 1fr; 
-          text-align: center; 
-          gap: 4px; 
-        }
+      /* Layout adjustments */
+      .lookGrid {
+        grid-template-columns: 1fr;
       }
-    </style>
+
+      .masonry {
+        column-count: 1;
+      }
+
+      .detailRow {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 4px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<div class="wrap">
-  <div class="bg">
-    <div class="layi">
-      <!-- =========================  LEFT NAVIGATION ========================= -->
-      <aside class="sidebar">
-        <div class="inside navarea">
-          <!-- Fan Icon -->
-          <div class="fanButton">
-            <img src="https://image.similarpng.com/file/similarpng/original-picture/2021/05/Realistic-sakura-or-cherry-blossom-Premium-vector-PNG.png" alt="Cherry Blossom">
+  <div class="wrap">
+    <div class="bg">
+      <div class="layi">
+        <!-- =========================  LEFT NAVIGATION ========================= -->
+        <aside class="sidebar">
+          <div class="inside navarea">
+            <!-- Fan Icon -->
+            <div class="fanButton">
+              <img
+                src="https://image.similarpng.com/file/similarpng/original-picture/2021/05/Realistic-sakura-or-cherry-blossom-Premium-vector-PNG.png"
+                alt="Cherry Blossom">
+            </div>
+            <div class="navLabel">Menu</div>
+            <!-- Navigation -->
+            <div class="navigation">
+              <button onclick="changeMahri('tabHome')">Home</button>
+              <button onclick="changeMahri('tabSkills')">Skills</button>
+              <button onclick="changeMahri('tabExperience')">Experience</button>
+              <button onclick="changeMahri('tabProjects')">Projects</button>
+              <button onclick="changeMahri('tabVisuals')">Awards</button>
+              <button onclick="changeMahri('tabConnect')">Connect</button>
+            </div>
           </div>
-          <div class="navLabel">Menu</div>
-          <!-- Navigation -->
-          <div class="navigation">
-            <button onclick="changeMahri('tabHome')">Home</button>
-            <button onclick="changeMahri('tabSkills')">Skills</button>
-            <button onclick="changeMahri('tabExperience')">Experience</button>
-            <button onclick="changeMahri('tabProjects')">Projects</button>
-            <button onclick="changeMahri('tabVisuals')">Awards</button>
-            <button onclick="changeMahri('tabConnect')">Connect</button>
-          </div>
-        </div>
-      </aside>
+        </aside>
 
-      <!-- ========================= RIGHT SIDE ========================= -->
-      <section class="main">
-        <!--  HEADER -->
-        <div class="headerwrap">
-          <div class="header">
-            <div class="headerimg" style="--img: url(https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?q=80&w=1200&auto=format&fit=crop) center/cover;"></div>
-            <div class="headerbar">
-              <div>
-                <h1 class="characterName">Motheo Nkadimeng</h1>
-                <div class="characterSubtitle">Data Scientist • Industrial Engineer • Researcher</div>
+        <!-- ========================= RIGHT SIDE ========================= -->
+        <section class="main">
+          <!--  HEADER -->
+          <div class="headerwrap">
+            <div class="header">
+              <div class="headerimg"
+                style="--img: url(https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?q=80&w=1200&auto=format&fit=crop) center/cover;">
               </div>
-              <div class="headertags">
-                <div class="tag">MSc Student</div>
-                <div class="tag">Stellenbosch Univ</div>
-                <div class="tag">Data Science</div>
+              <div class="headerbar">
+                <div>
+                  <h1 class="characterName">Motheo Nkadimeng</h1>
+                  <div class="characterSubtitle">Data Scientist • Industrial Engineer • Researcher</div>
+                </div>
+                <div class="headertags">
+                  <div class="tag">MEng Student</div>
+                  <div class="tag">Stellenbosch Univ</div>
+                  <div class="tag">Data Science</div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- CONTENT AREA -->
-        <div class="content">
-          <!-- ========================= HOME / MAIN  ========================= -->
-          <div class="tabContent isActive" id="tabHome">
-            <div class="sectionGrid">
-              <!-- Left  -->
-              <div class="panel">
-                <div class="panelHeader">
-                  <h2>Overview</h2>
-                  <span>about me</span>
-                </div>
-                <div class="panelBody">
-                  <div class="imageBlock imageWide" style="background:
+          <!-- CONTENT AREA -->
+          <div class="content">
+            <!-- ========================= HOME / MAIN  ========================= -->
+            <div class="tabContent isActive" id="tabHome">
+              <div class="sectionGrid">
+                <!-- Left  -->
+                <div class="panel">
+                  <div class="panelHeader">
+                    <h2>Overview</h2>
+                    <span>about me</span>
+                  </div>
+                  <div class="panelBody">
+                    <div class="imageBlock imageWide"
+                      style="background:
                     linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)),
                     url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=1200&auto=format&fit=crop') center/cover no-repeat;">
-                    <div class="imageCaption">Academia • Stellenbosch University</div>
-                  </div>
-                  <p style="margin: 12px 0 10px;"> Welcome to my digital portfolio. With a foundation spanning from Industrial Physics to Industrial Engineering, I am currently pursuing my Master's at Stellenbosch University, specializing in Data Science.</p>
-                  <div class="divider"></div>
-                  <p>I am eager to work in an innovative and challenging environment that will enhance and improve my skills and knowledge. I am deeply passionate about applying analytical strategies, developing machine learning models, and optimizing processes to drive sustainable growth.</p>
-                  
-                  <div class="quote"> "Finding the hidden patterns in the noise; transforming complex data into strategic decisions." </div>
-                  
-                  <div class="imageBlock imageWide" style="margin-top:12px; background:
+                      <div class="imageCaption">Academia • Stellenbosch University</div>
+                    </div>
+                    <p style="margin: 12px 0 10px;"> Welcome to my digital portfolio. With a foundation spanning from
+                      Industrial Physics to Industrial Engineering, I am currently pursuing my Master's at Stellenbosch
+                      University in Data Science.</p>
+                    <div class="divider"></div>
+                    <p>I am eager to work in an innovative and challenging environment that will enhance and improve my
+                      skills and knowledge. I am deeply passionate about applying analytical strategies, developing
+                      machine learning models, and optimizing processes to drive sustainable growth.</p>
+
+                    <div class="quote"> "Finding the hidden patterns in the noise; transforming complex data into
+                      strategic decisions." </div>
+
+                    <div class="imageBlock imageWide"
+                      style="margin-top:12px; background:
                     linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)),
                     url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop') center/cover no-repeat;">
-                    <div class="imageCaption">Data • Optimization • Insights</div>
+                      <div class="imageCaption">Data • Optimization • Insights</div>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <!-- Right -->
-              <div class="panel">
-                <div class="panelHeader">
-                  <h2>Student Profile</h2>
-                  <span>details</span>
-                </div>
-                <div class="panelBody">
-                  <!-- Portrait -->
-                  <div class="imageBlock imageMain" style="background:
+                <!-- Right -->
+                <div class="panel">
+                  <div class="panelHeader">
+                    <h2>Student Profile</h2>
+                    <span>details</span>
+                  </div>
+                  <div class="panelBody">
+                    <!-- Portrait -->
+                    <div class="imageBlock imageMain"
+                      style="background:
                     linear-gradient(180deg, rgba(29,3,4,.28), rgba(29,3,4,.02)),
                     url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=800&auto=format&fit=crop') center/cover no-repeat;">
-                    <img src="https://i.ibb.co/5gwfLBh5/77cc5c25df12507ca938e71012dc3ca7-removebg-preview.png" class="sakuraborder" alt="Border">
-                  </div>
-                  
-                  <!-- Info Chart  -->
-                  <div class="details" style="margin-top:12px;">
-                    <div class="detailRow">
-                      <div class="detailItem">Name</div>
-                      <div class="detailValue">Motheo M. M. Nkadimeng</div>
+                      <img src="https://i.ibb.co/5gwfLBh5/77cc5c25df12507ca938e71012dc3ca7-removebg-preview.png"
+                        class="sakuraborder" alt="Border">
                     </div>
-                    <div class="detailRow">
-                      <div class="detailItem">University</div>
-                      <div class="detailValue">Stellenbosch Univ.</div>
-                    </div>
-                    <div class="detailRow">
-                      <div class="detailItem">Degree</div>
-                      <div class="detailValue">MSc Industrial Eng.</div>
-                    </div>
-                    <div class="detailRow">
-                      <div class="detailItem">Specialization</div>
-                      <div class="detailValue">Data Science</div>
-                    </div>
-                    <div class="detailRow">
-                      <div class="detailItem">Location</div>
-                      <div class="detailValue">Pretoria North, ZA</div>
-                    </div>
-                    <div class="detailRow">
-                      <div class="detailItem">Email</div>
-                      <div class="detailValue">nkadimengmotheo8@gmail.com</div>
-                    </div>
-                    <div class="detailRow">
-                      <div class="detailItem">Phone</div>
-                      <div class="detailValue">+27 72 294 4031</div>
+
+                    <!-- Info Chart  -->
+                    <div class="details" style="margin-top:12px;">
+                      <div class="detailRow">
+                        <div class="detailItem">Name</div>
+                        <div class="detailValue">Motheo Mahlatse Maoto Nkadimeng</div>
+                      </div>
+                      <div class="detailRow">
+                        <div class="detailItem">University</div>
+                        <div class="detailValue">Stellenbosch Univ.</div>
+                      </div>
+                      <div class="detailRow">
+                        <div class="detailItem">Degree</div>
+                        <div class="detailValue">MEng Industrial Engineering</div>
+                      </div>
+                      <div class="detailRow">
+                        <div class="detailItem">Focus</div>
+                        <div class="detailValue">Data Science</div>
+                      </div>
+                      <div class="detailRow">
+                        <div class="detailItem">Location</div>
+                        <div class="detailValue">Pretoria, ZA</div>
+                      </div>
+                      <div class="detailRow">
+                        <div class="detailItem">Email</div>
+                        <div class="detailValue">nkadimengmotheo8@gmail.com</div>
+                      </div>
+                      <div class="detailRow">
+                        <div class="detailItem">Phone</div>
+                        <div class="detailValue">+27 72 294 4031</div>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- ========================= TRAITS / SKILLS ========================= -->
-          <div class="tabContent" id="tabSkills">
-            <div class="sectionGrid">
-              <!-- Left -->
-              <div class="panel">
-                <div class="panelHeader">
-                  <h2>Skill Matrix</h2>
-                  <span>proficiencies</span>
-                </div>
-                <div class="panelBody">
-                  <!-- meters  -->
-                  <div class="meterGroup">
-                    <div class="barMeter" style="--value: 95;">
-                      <div class="barTop">
-                        <div class="barTitle">Python (Pandas, NumPy, SciPy)</div>
-                        <div class="barValue">95%</div>
+            <!-- ========================= TRAITS / SKILLS ========================= -->
+            <div class="tabContent" id="tabSkills">
+              <div class="sectionGrid">
+                <!-- Left -->
+                <div class="panel">
+                  <div class="panelHeader">
+                    <h2>Skill Matrix</h2>
+                    <span>proficiencies</span>
+                  </div>
+                  <div class="panelBody">
+                    <!-- meters  -->
+                    <div class="meterGroup">
+                      <div class="barMeter" style="--value: 95;">
+                        <div class="barTop">
+                          <div class="barTitle">Python (Pandas, NumPy, SciPy)</div>
+                          <div class="barValue">95%</div>
+                        </div>
+                        <div class="barTrack">
+                          <div class="barFill"></div>
+                        </div>
                       </div>
-                      <div class="barTrack"><div class="barFill"></div></div>
+                      <div class="barMeter" style="--value: 90;">
+                        <div class="barTop">
+                          <div class="barTitle">SQL & Data Extraction</div>
+                          <div class="barValue">90%</div>
+                        </div>
+                        <div class="barTrack">
+                          <div class="barFill"></div>
+                        </div>
+                      </div>
+                      <div class="barMeter" style="--value: 85;">
+                        <div class="barTop">
+                          <div class="barTitle">Process Mining (PM4Py)</div>
+                          <div class="barValue">85%</div>
+                        </div>
+                        <div class="barTrack">
+                          <div class="barFill"></div>
+                        </div>
+                      </div>
+                      <div class="barMeter" style="--value: 85;">
+                        <div class="barTop">
+                          <div class="barTitle">Statistical Analysis & Modeling</div>
+                          <div class="barValue">85%</div>
+                        </div>
+                        <div class="barTrack">
+                          <div class="barFill"></div>
+                        </div>
+                      </div>
                     </div>
-                    <div class="barMeter" style="--value: 90;">
-                      <div class="barTop">
-                        <div class="barTitle">SQL & Data Extraction</div>
-                        <div class="barValue">90%</div>
+
+                    <div class="splitColumns" style="margin-top:18px;">
+                      <div class="list">
+                        <h3>Interests</h3>
+                        <p>• Applied Machine Learning <br>• Operational Excellence <br>• Applied Deep Learning </p>
                       </div>
-                      <div class="barTrack"><div class="barFill"></div></div>
+                      <div class="list">
+                        <h3>Avoiding</h3>
+                        <p>• Data Silos <br>• Inefficient Processes <br>• Unscalable Systems </p>
+                      </div>
                     </div>
-                    <div class="barMeter" style="--value: 85;">
-                      <div class="barTop">
-                        <div class="barTitle">Process Mining (PM4Py)</div>
-                        <div class="barValue">85%</div>
-                      </div>
-                      <div class="barTrack"><div class="barFill"></div></div>
-                    </div>
-                    <div class="barMeter" style="--value: 85;">
-                      <div class="barTop">
-                        <div class="barTitle">Statistical Analysis & Modeling</div>
-                        <div class="barValue">85%</div>
-                      </div>
-                      <div class="barTrack"><div class="barFill"></div></div>
+
+                    <div class="list" style="margin-top:14px;">
+                      <h3>Engineering Philosophy</h3>
+                      Industrial Engineering is about optimization and efficiency. By applying modern Data Science
+                      techniques—like process mining and predictive analytics—to traditional engineering problems, we
+                      can uncover insights that were previously hidden, drastically improving system performance and
+                      decision-making.
                     </div>
                   </div>
-
-                  <div class="splitColumns" style="margin-top:18px;">
-                    <div class="list">
-                      <h3>Interests</h3>
-                      <p>• Applied Machine Learning <br>• Operational Excellence <br>• Deep Learning </p>
-                    </div>
-                    <div class="list">
-                      <h3>Avoiding</h3>
-                      <p>• Data Silos <br>• Inefficient Processes <br>• Unscalable Systems </p>
-                    </div>
-                  </div>
-
-                  <div class="list" style="margin-top:14px;">
-                    <h3>Engineering Philosophy</h3> 
-                    Industrial Engineering is about optimization and efficiency. By applying modern Data Science techniques—like process mining and predictive analytics—to traditional engineering problems, we can uncover insights that were previously hidden, drastically improving system performance and decision-making.
-                  </div>
                 </div>
-              </div>
 
-              <!-- Right -->
-              <div class="panel">
-                <div class="panelHeader">
-                  <h2>Toolkit</h2>
-                  <span>frameworks & libraries</span>
-                </div>
-                <div class="panelBody">
-                  <div class="imageBlock imageWide" style="background:
+                <!-- Right -->
+                <div class="panel">
+                  <div class="panelHeader">
+                    <h2>Toolkit</h2>
+                    <span>frameworks & libraries</span>
+                  </div>
+                  <div class="panelBody">
+                    <div class="imageBlock imageWide"
+                      style="background:
                     linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)),
                     url('https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=800&auto=format&fit=crop') center/cover no-repeat;">
-                    <div class="imageCaption">Code • Algorithms • Logic</div>
-                  </div>
-
-                  <div class="quoteBlock" style="margin-top:12px;">
-                    "Clean data is the foundation of any great algorithm."
-                  </div>
-                  
-                  <div class="quote" style="margin-top: 10px;">
-                    Python • Pandas • NumPy • SciPy • Scikit-Learn • PM4Py • React • Django
-                  </div>
-                  
-                  <!-- Tools -->
-                  <div class="list" style="margin-top:14px;">
-                    <h3>Data Engineering</h3>
-                    <div class="chipRow">
-                      <span class="chip">SQL</span>
-                      <span class="chip">CSV Integration</span>
-                      <span class="chip">Data Extraction</span>
-                      <span class="chip">Joins & Aggregations</span>
-                      <span class="chip">Bash Scripting</span>
+                      <div class="imageCaption">Code • Algorithms • Logic</div>
                     </div>
-                  </div>
-                  <div class="list" style="margin-top:10px;">
-                    <h3>Data Science</h3>
-                    <div class="chipRow">
-                      <span class="chip">Process Mining</span>
-                      <span class="chip">Hypothesis Testing</span>
-                      <span class="chip">Regression Modeling</span>
-                      <span class="chip">Correlation Analysis</span>
+
+                    <div class="quoteBlock" style="margin-top:12px;">
+                      "Clean data is the foundation of any great algorithm."
+                    </div>
+
+                    <div class="quote" style="margin-top: 10px;">
+                      Python • Pandas • NumPy • SciPy • Scikit-Learn • PM4Py • React • Django
+                    </div>
+
+                    <!-- Tools -->
+                    <div class="list" style="margin-top:14px;">
+                      <h3>Data Engineering</h3>
+                      <div class="chipRow">
+                        <span class="chip">SQL</span>
+                        <span class="chip">CSV Integration</span>
+                        <span class="chip">Data Extraction</span>
+                        <span class="chip">Joins & Aggregations</span>
+                        <span class="chip">Bash Scripting</span>
+                      </div>
+                    </div>
+                    <div class="list" style="margin-top:10px;">
+                      <h3>Data Science</h3>
+                      <div class="chipRow">
+                        <span class="chip">Process Mining</span>
+                        <span class="chip">Hypothesis Testing</span>
+                        <span class="chip">Regression Modeling</span>
+                        <span class="chip">Correlation Analysis</span>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- ========================= EXPERIENCE ========================= -->
-          <div class="tabContent" id="tabExperience">
-            <div class="sectionGrid">
-              <!-- Left -->
-              <div class="panel">
-                <div class="panelHeader">
-                  <h2>Experience & Journey</h2>
-                  <span> academic & professional</span>
-                </div>
-                <div class="panelBody">
-                  <div class="imageBlock imageWide" style="background:
+            <!-- ========================= EXPERIENCE ========================= -->
+            <div class="tabContent" id="tabExperience">
+              <div class="sectionGrid">
+                <!-- Left -->
+                <div class="panel">
+                  <div class="panelHeader">
+                    <h2>Experience & Journey</h2>
+                    <span> academic & professional</span>
+                  </div>
+                  <div class="panelBody">
+                    <div class="imageBlock imageWide"
+                      style="background:
                     linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)),
                     url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800&auto=format&fit=crop') center/cover no-repeat;">
-                    <div class="imageCaption">Research • Climate Data</div>
-                  </div>
-                  
-                  <div class="list" style="margin-top: 10px;">
-                    <h4>South African Weather Service</h4>
-                    <p><b>Researcher Energy and Applications</b> (May 2024 - May 2025)</p>
-                    <p style="margin-top: 8px;">Analyzed large-scale meteorological and climate datasets using Python and Bash, transforming raw model and station data into structured datasets for operational decision-making. Contributed to formal technical reviews on renewable energy technologies for climate mitigation.</p>
-                    <p style="margin-top: 8px;">Operated and maintained the Site-Specific Processing System (SSPs) for the NWP Unified Model at 1.5 km and 4 km resolution. Additionally monitored performance across 4 bio-meteorological stations, achieving 90%+ data quality compliance.</p>
-                  </div>
-                  
-                  <div class="divider"></div>
-                  
-                  <div class="list" style="margin-top: 10px;">
-                    <h4>Tshwane University of Technology</h4>
-                    <p><b>Student Assistant</b> (May 2021 - Dec 2021)</p>
-                    <p style="margin-top: 8px;">Provided academic support for the Department of Mathematics and Statistics. Invigilated second-year mathematics students and assisted with the marking and grading of examination scripts.</p>
-                  </div>
-                </div>
-              </div>
+                      <div class="imageCaption">Research • Climate Data</div>
+                    </div>
 
-              <!-- Right-->
-              <div class="panel">
-                <div class="panelHeader">
-                  <h2>Milestones</h2>
-                  <span>timeline</span>
+                    <div class="list" style="margin-top: 10px;">
+                      <h4>South African Weather Service</h4>
+                      <p><b>Researcher Energy and Applications</b> (May 2024 - May 2025)</p>
+                      <p style="margin-top: 8px;">Analyzed large-scale meteorological and climate datasets using Python
+                        and Bash, transforming raw model and station data into structured datasets for operational
+                        decision-making. Contributed to formal technical reviews on renewable energy technologies for
+                        climate mitigation.</p>
+                      <p style="margin-top: 8px;">Operated and maintained the Site-Specific Processing System (SSPs) for
+                        the NWP Unified Model at 1.5 km and 4 km resolution. Additionally monitored performance across 4
+                        bio-meteorological stations, achieving 90%+ data quality compliance.</p>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="list" style="margin-top: 10px;">
+                      <h4>Tshwane University of Technology</h4>
+                      <p><b>Student Assistant</b> (May 2021 - Dec 2021)</p>
+                      <p style="margin-top: 8px;">Provided academic support for the Department of Mathematics and
+                        Statistics. Invigilated second-year mathematics students and assisted with the marking and
+                        grading of examination scripts.</p>
+                    </div>
+                  </div>
                 </div>
-                <div class="panelBody">
-                  <div class="list" style="margin-top:10px;">
-                    <h4>Master of Engineering</h4> 
-                    <b>Stellenbosch University (Starting Jan 2026)</b><br>
-                    Industrial Engineering specializing in Data Science. Coursework includes Big Data Technologies, Optimisation, Applied Machine Learning, and Project Finance.
+
+                <!-- Right-->
+                <div class="panel">
+                  <div class="panelHeader">
+                    <h2>Milestones</h2>
+                    <span>timeline</span>
                   </div>
-                  <div class="list" style="margin-top:10px;">
-                    <h4>Postgraduate Diploma in Industrial Eng.</h4> 
-                    <b>North West University (Jan 2024 - Dec 2025)</b><br>
-                    Focused on Operational Excellence, Business Process Engineering, Decision Support Systems, and Operations Management.
-                  </div>
-                  <div class="list" style="margin-top:10px;">
-                    <h4>Postgrad & Advanced Diploma in Physics</h4> 
-                    <b>Tshwane University of Technology (May 2021 - Dec 2022)</b><br>
-                    Postgraduate Diploma (Mar 2022 - Dec 2022) and Advanced Diploma (May 2021 - Feb 2022) in Industrial Physics.
-                  </div>
-                  <div class="list" style="margin-top:10px;">
-                    <h4>Diploma in Industrial Physics</h4> 
-                    <b>Tshwane University of Technology (Jan 2018 - May 2021)</b><br>
-                    The foundational start to my academic journey bridging physical sciences with analytical engineering principles.
+                  <div class="panelBody">
+                    <div class="list" style="margin-top:10px;">
+                      <h4>Master of Engineering</h4>
+                      <b>Stellenbosch University (Starting Jan 2026)</b><br>
+                      Industrial Engineering specializing in Data Science. Coursework includes Big Data Technologies,
+                      Optimisation, Applied Machine Learning, and Project Finance.
+                    </div>
+                    <div class="list" style="margin-top:10px;">
+                      <h4>Postgraduate Diploma in Industrial Eng.</h4>
+                      <b>North West University (Jan 2024 - Dec 2025)</b><br>
+                      Focused on Operational Excellence, Business Process Engineering, Decision Support Systems, and
+                      Operations Management.
+                    </div>
+                    <div class="list" style="margin-top:10px;">
+                      <h4>Postgrad & Advanced Diploma in Physics</h4>
+                      <b>Tshwane University of Technology (May 2021 - Dec 2022)</b><br>
+                      Postgraduate Diploma (Mar 2022 - Dec 2022) and Advanced Diploma (May 2021 - Feb 2022) in
+                      Industrial Physics.
+                    </div>
+                    <div class="list" style="margin-top:10px;">
+                      <h4>Diploma in Industrial Physics</h4>
+                      <b>Tshwane University of Technology (Jan 2018 - May 2021)</b><br>
+                      The foundational start to my academic journey bridging physical sciences with analytical
+                      engineering principles.
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- ========================= PROJECTS  ========================= -->
-          <div class="tabContent" id="tabProjects">
-            <div class="sectionGrid">
-              <div class="panel">
-                <div class="panelHeader">
-                  <h2>Portfolio</h2>
-                  <span>featured projects</span>
-                </div>
-                <div class="panelBody aestheticLayout" style="gap:12px;">
-                  
-                  <!-- Highlight -->
-                  <div class="screenSection">
-                    <div class="screenHeader">
-                      <b>Research Focus</b>
-                      <span>the intersection of data and industry</span>
-                    </div>
-                    <div class="kakejiku">
-                      <div class="kakejikuMark">Data</div>
-                      <div class="kakejikuText"> 
-                        My professional research spans process mining to optimize corporate workflows, to parsing high-resolution meteorological data to fight climate change. I specialize in applying data pipelines to uncover undocumented inefficiencies and predict future outcomes.
-                        <div class="divider"></div> 
-                        At HLTC PTY LTD, my process mining uncovered critical insights that reshaped digital transformation strategies for an R850M construction program.
+            <!-- ========================= PROJECTS  ========================= -->
+            <div class="tabContent" id="tabProjects">
+              <div class="sectionGrid">
+                <div class="panel">
+                  <div class="panelHeader">
+                    <h2>Portfolio</h2>
+                    <span>featured projects</span>
+                  </div>
+                  <div class="panelBody aestheticLayout" style="gap:12px;">
+
+                    <!-- Highlight -->
+                    <div class="screenSection">
+                      <div class="screenHeader">
+                        <b>Research Focus</b>
+                        <span>the intersection of data and industry</span>
                       </div>
+                      <div class="kakejiku">
+                        <div class="kakejikuMark">Data</div>
+                        <div class="kakejikuText">
+                          My professional research spans process mining to optimize corporate workflows, to parsing
+                          high-resolution meteorological data to fight climate change. I specialize in applying data
+                          pipelines to uncover undocumented inefficiencies and predict future outcomes.
+                          <div class="divider"></div>
+                          At HLTC PTY LTD, my process mining uncovered critical insights that reshaped digital
+                          transformation strategies for an R850M construction program.
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Project Accordion -->
+                    <div class="screenSection lookAccordion">
+                      <div class="screenHeader">
+                        <b>Project Archives</b>
+                        <span>click to expand details</span>
+                      </div>
+
+                      <!-- Proj 1 -->
+                      <details open>
+                        <summary> Smart Procure Digital Transformation <span class="hint">Process Mining • PM4Py •
+                            React/Django</span></summary>
+                        <div class="lookContent">
+                          <div class="list">
+                            <h3>HLTC PTY LTD (Capstone Research Engineer)</h3>
+                            <p><b>July 2025 - Nov 2025:</b> Led a process mining project for an R850M construction
+                              program. Analyzed 8,450 procurement cases (67,600 events) using Python (PM4Py).</p>
+                            <p style="margin-top: 8px;"><b>Impact:</b> Identified 109% undocumented process complexity,
+                              14.91-day cycle times, and R21.8M annual inefficiencies. Designed and validated Smart
+                              Procure (React/Django), reducing projected cycle time by 65%, increasing compliance from
+                              72% to 90%, and delivering a 291% Year 1 ROI (R14.5M annual savings, 3.5-month payback).
+                            </p>
+                          </div>
+                          <div class="lookGrid">
+                            <div class="imageBlock"
+                              style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=500') center/cover no-repeat;">
+                            </div>
+                            <div class="imageBlock"
+                              style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=500') center/cover no-repeat;">
+                            </div>
+                            <div class="imageBlock"
+                              style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500') center/cover no-repeat;">
+                            </div>
+                          </div>
+                        </div>
+                      </details>
+
+                      <!-- Proj 2 -->
+                      <details>
+                        <summary> NWP Unified Model Data Pipelines <span class="hint">Python • Bash • Meteorological
+                            Data</span></summary>
+                        <div class="lookContent">
+                          <div class="list">
+                            <h3>South African Weather Service</h3>
+                            <p>Operated and maintained the Site-Specific Processing System (SSPs) for the Numerical
+                              Weather Prediction Unified Model at 1.5 km and 4 km resolutions.</p>
+                            <p style="margin-top:8px;">Ensured consistent execution, reruns, data transfers, and
+                              archiving to support high-resolution forecasting operations, processing massive datasets
+                              for climate-risk research and stakeholder dissemination.</p>
+                          </div>
+                          <div class="lookGrid">
+                            <div class="imageBlock"
+                              style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=500') center/cover no-repeat;">
+                            </div>
+                            <div class="imageBlock"
+                              style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=500') center/cover no-repeat;">
+                            </div>
+                            <div class="imageBlock"
+                              style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500') center/cover no-repeat;">
+                            </div>
+                          </div>
+                        </div>
+                      </details>
+
+                      <!-- Proj 3 -->
+                      <details>
+                        <summary> Academic Publication & Review <span class="hint">Research • Statistical
+                            Analysis</span></summary>
+                        <div class="lookContent">
+                          <div class="list">
+                            <h3>Publication & Formal Review</h3>
+                            <p><b>Publication:</b> Motheo M.M. Nkadimeng, B. Mabasa, H. Tazvinga. "Minute, hourly,
+                              Daily, and Seasonal Characteristics of Surface Albedo at Irene Station in Pretoria." SASAS
+                              2024. (Status: Submitted).</p>
+                            <p style="margin-top: 8px;">Contributed to a formal technical review on renewable energy
+                              technologies for climate mitigation and adaptation while at SAWS, translating technical
+                              findings into policy and business-relevant insights.</p>
+                          </div>
+                          <div class="lookGrid">
+                            <div class="imageBlock"
+                              style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=500') center/cover no-repeat;">
+                            </div>
+                            <div class="imageBlock"
+                              style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=500') center/cover no-repeat;">
+                            </div>
+                            <div class="imageBlock"
+                              style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=500') center/cover no-repeat;">
+                            </div>
+                          </div>
+                        </div>
+                      </details>
                     </div>
                   </div>
-
-                  <!-- Project Accordion -->
-                  <div class="screenSection lookAccordion">
-                    <div class="screenHeader">
-                      <b>Project Archives</b>
-                      <span>click to expand details</span>
-                    </div>
-                    
-                    <!-- Proj 1 -->
-                    <details open>
-                      <summary> Smart Procure Digital Transformation <span class="hint">Process Mining • PM4Py • React/Django</span></summary>
-                      <div class="lookContent">
-                        <div class="list">
-                          <h3>HLTC PTY LTD (Capstone Research Engineer)</h3>
-                          <p><b>July 2025 - Nov 2025:</b> Led a process mining project for an R850M construction program. Analyzed 8,450 procurement cases (67,600 events) using Python (PM4Py).</p>
-                          <p style="margin-top: 8px;"><b>Impact:</b> Identified 109% undocumented process complexity, 14.91-day cycle times, and R21.8M annual inefficiencies. Designed and validated Smart Procure (React/Django), reducing projected cycle time by 65%, increasing compliance from 72% to 90%, and delivering a 291% Year 1 ROI (R14.5M annual savings, 3.5-month payback).</p>
-                        </div>
-                        <div class="lookGrid">
-                          <div class="imageBlock" style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=500') center/cover no-repeat;"></div>
-                          <div class="imageBlock" style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=500') center/cover no-repeat;"></div>
-                          <div class="imageBlock" style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500') center/cover no-repeat;"></div>
-                        </div>
-                      </div>
-                    </details>
-                    
-                    <!-- Proj 2 -->
-                    <details>
-                      <summary> NWP Unified Model Data Pipelines <span class="hint">Python • Bash • Meteorological Data</span></summary>
-                      <div class="lookContent">
-                        <div class="list">
-                          <h3>South African Weather Service</h3>
-                          <p>Operated and maintained the Site-Specific Processing System (SSPs) for the Numerical Weather Prediction Unified Model at 1.5 km and 4 km resolutions.</p>
-                          <p style="margin-top:8px;">Ensured consistent execution, reruns, data transfers, and archiving to support high-resolution forecasting operations, processing massive datasets for climate-risk research and stakeholder dissemination.</p>
-                        </div>
-                        <div class="lookGrid">
-                          <div class="imageBlock" style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?w=500') center/cover no-repeat;"></div>
-                          <div class="imageBlock" style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=500') center/cover no-repeat;"></div>
-                          <div class="imageBlock" style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500') center/cover no-repeat;"></div>
-                        </div>
-                      </div>
-                    </details>
-                    
-                    <!-- Proj 3 -->
-                    <details>
-                      <summary> Academic Publication & Review <span class="hint">Research • Statistical Analysis</span></summary>
-                      <div class="lookContent">
-                        <div class="list">
-                          <h3>Publication & Formal Review</h3>
-                          <p><b>Publication:</b> Motheo M.M. Nkadimeng, B. Mabasa, H. Tazvinga. "Minute, hourly, Daily, and Seasonal Characteristics of Surface Albedo at Irene Station in Pretoria." SASAS 2024. (Status: Submitted).</p>
-                          <p style="margin-top: 8px;">Contributed to a formal technical review on renewable energy technologies for climate mitigation and adaptation while at SAWS, translating technical findings into policy and business-relevant insights.</p>
-                        </div>
-                        <div class="lookGrid">
-                          <div class="imageBlock" style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=500') center/cover no-repeat;"></div>
-                          <div class="imageBlock" style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=500') center/cover no-repeat;"></div>
-                          <div class="imageBlock" style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=500') center/cover no-repeat;"></div>
-                        </div>
-                      </div>
-                    </details>
-                  </div>
                 </div>
-              </div>
 
-              <!-- RIGHT-->
-              <div class="panel">
-                <div class="panelHeader">
-                  <h2>Design & Data</h2>
-                  <span>aesthetics of information</span>
-                </div>
-                <div class="panelBody">
-                  <div class="list">
-                    <h4>Interface Palette</h4>
-                    <div class="paletteSwatches">
-                      <div><div class="swatch" style="background:#DEE0D8;"></div><div class="swatchLabel">paper</div></div>
-                      <div><div class="swatch" style="background:#D5C5BA;"></div><div class="swatchLabel">washi</div></div>
-                      <div><div class="swatch" style="background:#D1A6A1;"></div><div class="swatchLabel">blush</div></div>
-                      <div><div class="swatch" style="background:#CA6C71;"></div><div class="swatchLabel">rose</div></div>
-                    </div>
+                <!-- RIGHT-->
+                <div class="panel">
+                  <div class="panelHeader">
+                    <h2>Design & Data</h2>
+                    <span>aesthetics of information</span>
                   </div>
-                  <div class="list" style="margin-top: 14px;">
-                    <h4>Data Visualization</h4>
-                    <div class="imageBlock imageWide" style="background:
+                  <div class="panelBody">
+                    <div class="list">
+                      <h4>Interface Palette</h4>
+                      <div class="paletteSwatches">
+                        <div>
+                          <div class="swatch" style="background:#DEE0D8;"></div>
+                          <div class="swatchLabel">paper</div>
+                        </div>
+                        <div>
+                          <div class="swatch" style="background:#D5C5BA;"></div>
+                          <div class="swatchLabel">washi</div>
+                        </div>
+                        <div>
+                          <div class="swatch" style="background:#D1A6A1;"></div>
+                          <div class="swatchLabel">blush</div>
+                        </div>
+                        <div>
+                          <div class="swatch" style="background:#CA6C71;"></div>
+                          <div class="swatchLabel">rose</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="list" style="margin-top: 14px;">
+                      <h4>Data Visualization</h4>
+                      <div class="imageBlock imageWide" style="background:
                     linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)),
                     url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800') center/cover no-repeat;">
-                      <div class="imageCaption">Clarity & Communication</div>
-                    </div>
-                    <div class="quote" style="margin-top: 10px;"> "Data science is not just about the algorithm; it's about telling a compelling, actionable story with the resulting data." </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- ========================= AWARDS & VISUALS  ========================= -->
-          <div class="tabContent" id="tabVisuals">
-            <div class="panel">
-              <div class="panelHeader">
-                <h2>Honors & Awards</h2>
-                <span>recognition & achievements</span>
-              </div>
-              <div class="panelBody">
-                <div class="masonry">
-                  <div class="masonryItem">
-                    <div class="imageBlock imageWide" style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800') center/cover no-repeat;">
-                      <div class="imageCaption">Coding Excellence</div>
-                    </div>
-                    <div class="list" style="margin-top: 8px;">
-                      <h4>CHPC-NiTheCs</h4>
-                      <p>Coding Summer School Certificate (2026)</p>
-                    </div>
-                  </div>
-                  
-                  <div class="masonryItem">
-                    <div class="imageBlock imageSquare" style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800') center/cover no-repeat;">
-                      <div class="imageCaption">Academic Honor</div>
-                    </div>
-                    <div class="list" style="margin-top: 8px;">
-                      <h4>Golden Key</h4>
-                      <p>International Honor Society Member</p>
-                    </div>
-                  </div>
-                  
-                  <div class="masonryItem">
-                    <div class="imageBlock imageSquare" style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1509228468518-180dd4864904?w=800') center/cover no-repeat;">
-                      <div class="imageCaption">Leadership</div>
-                    </div>
-                    <div class="list" style="margin-top: 8px;">
-                      <h4>Mentorship Training</h4>
-                      <p>TUT Student Development and Support Certificate</p>
-                    </div>
-                  </div>
-                  
-                  <div class="masonryItem">
-                    <div class="imageBlock imageWide" style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=800') center/cover no-repeat;">
-                      <div class="imageCaption">Academic Authorship</div>
-                    </div>
-                    <div class="list" style="margin-top: 8px;">
-                      <h4>SASAS 2024 Publication</h4>
-                      <p>Co-authored paper on Surface Albedo characteristics.</p>
+                        <div class="imageCaption">Clarity & Communication</div>
+                      </div>
+                      <div class="quote" style="margin-top: 10px;"> "Data science is not just about the algorithm; it's
+                        about telling a compelling, actionable story with the resulting data." </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- ========================= RELATIONS / CONNECT ========================= -->
-          <div class="tabContent" id="tabConnect">
-            <div class="panel">
-              <div class="panelHeader">
-                <h2>Network & Connect</h2>
-                <span>academic • professional • social</span>
+            <!-- ========================= AWARDS & VISUALS  ========================= -->
+            <div class="tabContent" id="tabVisuals">
+              <div class="panel">
+                <div class="panelHeader">
+                  <h2>Honors & Awards</h2>
+                  <span>recognition & achievements</span>
+                </div>
+                <div class="panelBody">
+                  <div class="masonry">
+                    <div class="masonryItem">
+                      <div class="imageBlock imageWide"
+                        style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800') center/cover no-repeat;">
+                        <div class="imageCaption">Coding Excellence</div>
+                      </div>
+                      <div class="list" style="margin-top: 8px;">
+                        <h4>CHPC-NiTheCs</h4>
+                        <p>Coding Summer School Certificate (2026)</p>
+                      </div>
+                    </div>
+
+                    <div class="masonryItem">
+                      <div class="imageBlock imageSquare"
+                        style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800') center/cover no-repeat;">
+                        <div class="imageCaption">Academic Honor</div>
+                      </div>
+                      <div class="list" style="margin-top: 8px;">
+                        <h4>Golden Key</h4>
+                        <p>International Honor Society Member</p>
+                      </div>
+                    </div>
+
+                    <div class="masonryItem">
+                      <div class="imageBlock imageSquare"
+                        style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1509228468518-180dd4864904?w=800') center/cover no-repeat;">
+                        <div class="imageCaption">Leadership</div>
+                      </div>
+                      <div class="list" style="margin-top: 8px;">
+                        <h4>Mentorship Training</h4>
+                        <p>TUT Student Development and Support Certificate</p>
+                      </div>
+                    </div>
+
+                    <div class="masonryItem">
+                      <div class="imageBlock imageWide"
+                        style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=800') center/cover no-repeat;">
+                        <div class="imageCaption">Academic Authorship</div>
+                      </div>
+                      <div class="list" style="margin-top: 8px;">
+                        <h4>SASAS 2024 Publication</h4>
+                        <p>Co-authored paper on Surface Albedo characteristics.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="panelBody relationsStack">
-                
-                <!-- Email/Phone -->
-                <div class="relationEntry">
-                  <div class="relationEntryHeader">
-                    <div>Direct Contact</div>
-                    <div>Available</div>
-                  </div>
-                  <div class="relationEntryBody">
-                    <div class="relationLeft">
-                      <div class="relationAvatarLarge" style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=500') center/cover no-repeat;"></div>
-                      <div class="relationIdentity">
-                        <div class="relationNameLine">
-                          <p class="relationName">Get in Touch</p>
-                          <span class="relationType">Contact</span>
-                        </div>
-                        <p class="relationQuote">I am open to new challenges and collaborative data science opportunities.</p>
-                      </div>
-                    </div>
-                    <div class="relationRight">
-                      <div class="relationTextScroll"> 
-                        Please feel free to reach out directly via email or phone for networking, professional inquiries, or discussing complex data/engineering challenges.
-                        <br><br>
-                        <b>Email:</b> nkadimengmotheo8@gmail.com<br>
-                        <b>Phone:</b> +27 72 294 4031<br>
-                        <b>Location:</b> Emily Hobhouse, Villa Norte, Pretoria North (0116)
-                      </div>
-                      <div class="relationMoments">
-                        <h4>Contact Me For</h4>
-                        <p>• Job Opportunities<br>• Academic Collaboration<br>• Freelance Data Analysis</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+            </div>
 
-                <!-- LinkedIn -->
-                <div class="relationEntry">
-                  <div class="relationEntryHeader">
-                    <div>Professional Network</div>
-                    <div>Active</div>
-                  </div>
-                  <div class="relationEntryBody">
-                    <div class="relationLeft">
-                      <div class="relationAvatarLarge" style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=500') center/cover no-repeat;"></div>
-                      <div class="relationIdentity">
-                        <div class="relationNameLine">
-                          <p class="relationName">LinkedIn</p>
-                          <span class="relationType">Connect</span>
-                        </div>
-                        <p class="relationQuote">Let's connect professionally to discuss data, engineering, and innovation.</p>
-                      </div>
-                    </div>
-                    <div class="relationRight">
-                      <div class="relationTextScroll"> 
-                        I actively share my professional milestones, thoughts on data science trends, and insights into industrial engineering on my LinkedIn. It's the best place to reach out for collaborations, job opportunities, or simply to network with like-minded data professionals.
-                      </div>
-                      <div class="relationMoments">
-                        <h4>Engagement</h4>
-                        <p>• Data Science Articles<br>• Industry Networking<br>• Project Highlights</p>
-                      </div>
-                    </div>
-                  </div>
+            <!-- ========================= RELATIONS / CONNECT ========================= -->
+            <div class="tabContent" id="tabConnect">
+              <div class="panel">
+                <div class="panelHeader">
+                  <h2>Network & Connect</h2>
+                  <span>academic • professional • social</span>
                 </div>
+                <div class="panelBody relationsStack">
 
-                <!-- GitHub -->
-                <div class="relationEntry">
-                  <div class="relationEntryHeader">
-                    <div>Code Repository</div>
-                    <div>Open Source</div>
-                  </div>
-                  <div class="relationEntryBody">
-                    <div class="relationLeft">
-                      <div class="relationAvatarLarge" style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?w=500') center/cover no-repeat;"></div>
-                      <div class="relationIdentity">
-                        <div class="relationNameLine">
-                          <p class="relationName">GitHub</p>
-                          <span class="relationType">Portfolio</span>
+                  <!-- Email/Phone -->
+                  <div class="relationEntry">
+                    <div class="relationEntryHeader">
+                      <div>Direct Contact</div>
+                      <div>Available</div>
+                    </div>
+                    <div class="relationEntryBody">
+                      <div class="relationLeft">
+                        <div class="relationAvatarLarge"
+                          style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=500') center/cover no-repeat;">
                         </div>
-                        <p class="relationQuote">Where logic meets syntax. Explore my repositories and code architecture.</p>
+                        <div class="relationIdentity">
+                          <div class="relationNameLine">
+                            <p class="relationName">Get in Touch</p>
+                            <span class="relationType">Contact</span>
+                          </div>
+                          <p class="relationQuote">I am open to new challenges and collaborative data science
+                            opportunities.</p>
+                        </div>
                       </div>
-                    </div>
-                    <div class="relationRight">
-                      <div class="relationTextScroll"> 
-                        My GitHub profile serves as the practical demonstration of my technical skills. Here you will find the source code for my academic projects (including my PM4Py process mining scripts), data visualization scripts, and machine learning pipelines written primarily in Python. 
-                      </div>
-                      <div class="relationMoments">
-                        <h4>Repositories</h4>
-                        <p>• Predictive Models<br>• EDA Notebooks<br>• Optimization Algorithms</p>
+                      <div class="relationRight">
+                        <div class="relationTextScroll">
+                          Please feel free to reach out directly via email or phone for networking, professional
+                          inquiries, or discussing complex data/engineering challenges.
+                          <br><br>
+                          <b>Email:</b> nkadimengmotheo8@gmail.com<br>
+                          <b>Phone:</b> +27 72 294 4031<br>
+                          <b>Location:</b> Emily Hobhouse, Villa Norte, Pretoria North (0116)
+                        </div>
+                        <div class="relationMoments">
+                          <h4>Contact Me For</h4>
+                          <p>• Job Opportunities<br>• Academic Collaboration<br>• Freelance Data Analysis</p>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
 
+                  <!-- LinkedIn -->
+                  <div class="relationEntry">
+                    <div class="relationEntryHeader">
+                      <div>Professional Network</div>
+                      <div>Active</div>
+                    </div>
+                    <div class="relationEntryBody">
+                      <div class="relationLeft">
+                        <div class="relationAvatarLarge"
+                          style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=500') center/cover no-repeat;">
+                        </div>
+                        <div class="relationIdentity">
+                          <div class="relationNameLine">
+                            <p class="relationName">LinkedIn</p>
+                            <span class="relationType">Connect</span>
+                          </div>
+                          <p class="relationQuote">Let's connect professionally to discuss data, engineering, and
+                            innovation.</p>
+                        </div>
+                      </div>
+                      <div class="relationRight">
+                        <div class="relationTextScroll">
+                          I actively share my professional milestones, thoughts on data science trends, and insights
+                          into industrial engineering on my LinkedIn. It's the best place to reach out for
+                          collaborations, job opportunities, or simply to network with like-minded data professionals.
+                        </div>
+                        <div class="relationMoments">
+                          <h4>Engagement</h4>
+                          <p>• Data Science Articles<br>• Industry Networking<br>• Project Highlights</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- GitHub -->
+                  <div class="relationEntry">
+                    <div class="relationEntryHeader">
+                      <div>Code Repository</div>
+                      <div>Open Source</div>
+                    </div>
+                    <div class="relationEntryBody">
+                      <div class="relationLeft">
+                        <div class="relationAvatarLarge"
+                          style="background: linear-gradient(180deg, rgba(29,3,4,.22), rgba(29,3,4,.02)), url('https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?w=500') center/cover no-repeat;">
+                        </div>
+                        <div class="relationIdentity">
+                          <div class="relationNameLine">
+                            <p class="relationName">GitHub</p>
+                            <span class="relationType">Portfolio</span>
+                          </div>
+                          <p class="relationQuote">Where logic meets syntax. Explore my repositories and code
+                            architecture.</p>
+                        </div>
+                      </div>
+                      <div class="relationRight">
+                        <div class="relationTextScroll">
+                          My GitHub profile serves as the practical demonstration of my technical skills. Here you will
+                          find the source code for my academic projects (including my PM4Py process mining scripts),
+                          data visualization scripts, and machine learning pipelines written primarily in Python.
+                        </div>
+                        <div class="relationMoments">
+                          <h4>Repositories</h4>
+                          <p>• Predictive Models<br>• EDA Notebooks<br>• Optimization Algorithms</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
+    <!-- ========================= CREDITS ========================= -->
+    <div class="code">
+      <a href="#" target="_blank">@MotheoNkadimeng</a>
+    </div>
+    <img src="https://i.ibb.co/1YqqZQKs/ac878f7b134684d0955ab45704f7c9ec-removebg-preview.png" class="sakuraBack"
+      alt="Sakura Branch">
+    <img
+      src="https://image.similarpng.com/file/similarpng/original-picture/2021/05/Realistic-sakura-or-cherry-blossom-Premium-vector-PNG.png"
+      class="sakuraBlossom" alt="Cherry Blossoms">
   </div>
-  <!-- ========================= CREDITS ========================= -->
-  <div class="code">
-    <a href="#" target="_blank">@MotheoNkadimeng</a>
-  </div>
-  <img src="https://i.ibb.co/1YqqZQKs/ac878f7b134684d0955ab45704f7c9ec-removebg-preview.png" class="sakuraBack" alt="Sakura Branch">
-  <img src="https://image.similarpng.com/file/similarpng/original-picture/2021/05/Realistic-sakura-or-cherry-blossom-Premium-vector-PNG.png" class="sakuraBlossom" alt="Cherry Blossoms">
-</div>
 
-<script>
-  function changeMahri(id) {
-    const tabs = document.querySelectorAll('.content');
-    const next = document.getElementById(id);
-    if (!next) return;
-    const current = document.querySelector('.tabContent.isActive');
-    if (current === next) return;
-    next.style.display = 'block';
-    if (current) {
-      current.classList.add('isFadingOut');
-      setTimeout(() => {
-        current.classList.remove('isActive', 'isFadingOut');
-        current.style.display = 'none';
+  <script>
+    function changeMahri(id) {
+      const tabs = document.querySelectorAll('.content');
+      const next = document.getElementById(id);
+      if (!next) return;
+      const current = document.querySelector('.tabContent.isActive');
+      if (current === next) return;
+      next.style.display = 'block';
+      if (current) {
+        current.classList.add('isFadingOut');
+        setTimeout(() => {
+          current.classList.remove('isActive', 'isFadingOut');
+          current.style.display = 'none';
+          requestAnimationFrame(() => next.classList.add('isActive'));
+        }, 220);
+      } else {
         requestAnimationFrame(() => next.classList.add('isActive'));
-      }, 220);
-    } else {
-      requestAnimationFrame(() => next.classList.add('isActive'));
+      }
     }
-  }
-</script>
+  </script>
 </body>
+
 </html>
